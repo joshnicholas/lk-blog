@@ -1,10 +1,14 @@
 <script>
     export let upDown = 'down'
 
-    let csso = upDown.toLowerCase() == 'down' ? 'border-top: 2px solid;margin-top:1.25rem;padding-top:0.5rem;' : 'border-bottom: 2px solid;margin-bottom:1.25rem;padding-bottom:0.5rem;'
+    // No margin-top on the 'down' (sticky bottom bar) case: the bar sits in
+    // a fixed, solid-background wrapper now, and that margin used to leave
+    // a gap above the border line where the page background showed through
+    // instead of the bar. The border line should be the top edge of the bar.
+    let csso = upDown.toLowerCase() == 'down' ? 'border-top: 2px solid;padding-top:0.5rem;' : 'border-bottom: 2px solid;margin-bottom:1.25rem;padding-bottom:0.5rem;'
 </script>
 
-<div class='nav-wrap'>
+<div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'}>
 <div id='navblock' class='navblock' style={csso}>
     <ul id='navynav' class='navlinks'>
         <li>
@@ -46,6 +50,23 @@
         text-align: center;
     }
 
+    .nav-wrap.sticky {
+        /* Pinned to the bottom of the viewport. `position: sticky` only has
+           room to stick within its containing block (the wrapper in
+           +layout.svelte), which is no taller than the nav itself — so it
+           never actually moves and just sits at the end of the document
+           flow. `fixed` pins it to the viewport regardless of document
+           height; +layout.svelte reserves matching space at the bottom of
+           the content so the bar never overlaps it. */
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: var(--bg);
+        padding-bottom: 0.5rem;
+    }
+
     .navblock {
         display: inline-block;
     }
@@ -54,15 +75,17 @@
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 0.5rem 1.5rem;
+        gap: 1.1rem;
         list-style: none;
         padding: 0;
         margin: 0;
-        font-size: 1.125rem;
-        font-weight: 600;
     }
 
-    a {
+    /* app.css sets `a { font-weight: 700 }` globally, which wins over the
+       inherited weight from .navlinks since it targets the <a> directly —
+       so the weight has to be set on the links themselves. */
+    .navlinks a {
+        font-weight: 600;
         color: var(--accent-color) !important;
         text-decoration: none !important;
     }

@@ -39,7 +39,7 @@
 
 <div class='p-5'>
 
-	<div class="mx-auto max-w-[600px] w-full flex flex-col" style="min-height: calc(100vh - 2.5rem);">
+	<div class="mx-auto max-w-[600px] w-full flex flex-col pb-16" style="min-height: calc(100vh - 2.5rem);">
 
 		<div class="flex-1">
 			{@render children()}

@@ -5,6 +5,8 @@
 @layer base {
 	:root {
 		--accent-color: #ffbb95;
+		--bg: #944700;
+		--fg: var(--accent-color);
 	}
 
 	html {
@@ -14,8 +16,8 @@
 	body {
 		min-height: 100vh;
 		margin: 0;
-		background-color: #944700;
-		color: var(--accent-color);
+		background-color: var(--bg);
+		color: var(--fg);
 	}
 
 	a {
@@ -179,9 +181,14 @@
 	}
 
 	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #000;
+			--fg: #fff;
+		}
+
 		body {
-			background-color: #000;
-			color: #fff;
+			background-color: var(--bg);
+			color: var(--fg);
 		}
 
 		a {
