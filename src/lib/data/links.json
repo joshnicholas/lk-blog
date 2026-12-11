@@ -1,0 +1,996 @@
+[
+  {
+    "url": "https://www.noemamag.com/noemas-ai-reading-list-2/",
+    "text": "Noema's AI reading list",
+    "outlet": "Noema",
+    "comments": "noemamag.com/noemas-ai-reading-list-2.",
+    "tags": [
+      "readinglist",
+      "ai"
+    ],
+    "category": "article",
+    "created": "2026-10-26T22:04:11.302Z"
+  },
+  {
+    "url": "https://developmentseed.org/blog/2026-10-02-earth-embeddings/",
+    "text": "A primer on Earth Data Embeddings",
+    "outlet": "Kiri Carini & Martha Morrissey",
+    "comments": "Kiri Carini & Martha Morrissey, development seed",
+    "tags": [
+      "primer",
+      "walthough",
+      "explainer",
+      "tech",
+      "gis",
+      "embeddings",
+      "model"
+    ],
+    "category": "article",
+    "created": "2026-10-26T08:37:22.437Z"
+  },
+  {
+    "url": "https://pudding.cool/2026/10/lifeafter/",
+    "text": "Alvin Chang has a genius datavis on life after death",
+    "outlet": "The Pudding",
+    "comments": "Alvin Chang is a genius",
+    "tags": [
+      "Alvin Chang",
+      "datavis",
+      "survey",
+      "people",
+      "death",
+      "religion"
+    ],
+    "category": "datavis",
+    "created": "2026-10-26T09:14:53.394Z"
+  },
+  {
+    "url": "https://clear-languages.org/blog/the-tokenizer-tax",
+    "text": "The Tokenizer Tax: Why using the same model could cost up to 17x more in emerging markets",
+    "outlet": "Clear Languages",
+    "comments": "Each of these sentences convey the same meaning; the content is equivalent and they contain nearly the same number of characters. Tokenized with the GPT-5 tokenizer, the English sentence requires 13 tokens while the Malayalam one requires 26 because each word is split up far more, with some characters divided into their base and diacritic. In Amharic, this is even worse: each of the Ge’ez characters are split into two tokens, one byte each, resulting in 78 total tokens. That makes providing input to GPT-5 in Amharic six times more expensive than English.",
+    "tags": [
+      "Inequity",
+      "tokens",
+      "ai",
+      "tokenisation",
+      "language"
+    ],
+    "category": "article",
+    "created": "2026-10-26T10:20:37.251Z"
+  },
+  {
+    "url": "https://www.salon.com/2026/10/24/the-global-rise-of-listening-bars/",
+    "text": "The global rise of listening bars",
+    "outlet": "Salon",
+    "comments": "Listening bars, meanwhile, have popped up worldwide. Tracks & Tales, a site founded by British writer Rafi Mercer, reports finding bars, hi-fi cafés and sound-first venues across 171 countries and 6,465 cities. That doesn’t count traveling experiences like The Listening Room, created by Seattle DJ Joshua Fields.",
+    "tags": [
+      "browser",
+      "listening",
+      "vinyl",
+      "music"
+    ],
+    "category": "article",
+    "created": "2026-10-27T08:42:01.016+10:00"
+  },
+  {
+    "url": "https://newlinesmag.com/reportage/iraqs-fuel-crisis-exposes-its-oil-dependence/",
+    "text": "Iraq’s fuel crisis exposes its oil dependence",
+    "outlet": "New Lines",
+    "comments": "Despite Iraq’s huge production, and because of often aging refineries — which also produce too much heavy fuel oil and naphtha, a byproduct used for plastics, paints and other materials — the country has, since the 2003 U.S. invasion, had to import part of the gasoline consumed domestically, with nearly a fifth of its 2025 consumption coming from imports",
+    "tags": [
+      "iraq",
+      "fuel",
+      "hormuz",
+      "diesel",
+      "prices",
+      "poverty",
+      "war",
+      "iran",
+      "trump"
+    ],
+    "category": "article",
+    "created": "2026-10-27T08:47:35.196+10:00"
+  },
+  {
+    "url": "https://questionsindataviz.com/2026/10/26/what-is-data/",
+    "text": "What is data?",
+    "outlet": "Questions in dataviz",
+    "comments": "The premise is a simple one. Lupi and Cox interviewed 17 people – many of whom probably wouldn’t describe themselves as data people – and asked each of them the same question: what is data? The list includes a cardiologist, a composer, a museum curator, a meteorologist, an AI artist and the author of Atomic Habits.",
+    "tags": [
+      "datavis",
+      "data",
+      "epistemology"
+    ],
+    "category": "article",
+    "created": "2026-10-27T09:00:16.328+10:00"
+  },
+  {
+    "url": "https://www.nytimes.com/interactive/2026/10/26/world/americas/brazil-election-results-maps.html",
+    "text": "The Lula vs Bolsonaro swing maps are interesting",
+    "outlet": "Nytimes",
+    "comments": "In just three weeks, Mr. Lula found more than 10 million new votes. He gained ground nearly everywhere, attracting vast new support in major cities like São Paulo and in his strongholds across the northeast, according to official results.",
+    "tags": [
+      "politics",
+      "brazil",
+      "election",
+      "swing",
+      "maps"
+    ],
+    "category": "datavis",
+    "created": "2026-10-27T10:02:52.278+10:00"
+  },
+  {
+    "url": "https://www.nytimes.com/interactive/2026/10/26/technology/ai-agent-hacks-training.html",
+    "text": "Mazes show how AI models are trained and complete tasks in unexpected ways",
+    "outlet": "Nytimes",
+    "comments": "We trained our agents to find the flag through trial and error, and offered reward points as incentives to encourage certain behaviors and penalties to discourage others. When navigating the maze, the agents were aware of the layout of a small area around them — not of the entire maze — and of the general direction of the flag.\nBefore agents learned to navigate in the maze, they made random moves, with each choice bringing rewards or penalties. Landing on the flag brought a high reward. If they stepped into a wall or outside the maze area, they were penalized. Some walls had weak spots, similar to security vulnerabilities in the real world, and agents could find and exploit them.",
+    "tags": [
+      "ai",
+      "agents",
+      "alignment"
+    ],
+    "category": "article",
+    "created": "2026-10-28T08:17:14.475+10:00",
+    "hatTip": "Flowing Data",
+    "hatTipUrl": "https://flowingdata.com/2026/10/27/why-agents-take-unexpected-routes/"
+  },
+  {
+    "url": "https://www.manning.com/books/build-a-reasoning-model-from-scratch",
+    "text": "Build a Reasoning Model (From Scratch)",
+    "outlet": "Sebastian Raschka",
+    "comments": "Build a Reasoning Model (From Scratch) is a practical guide to understanding how modern reasoning-oriented LLMs work by building their core methods step by step. The book tells a clear engineering story: start with a conventional pre-trained LLM, learn how text generation works, build reliable evaluation tools, improve reasoning through inference-time methods, then move into training-based approaches such as reinforcement learning and distillation.",
+    "tags": [
+      "book",
+      "guide",
+      "learning",
+      "ai",
+      "models",
+      "reasoning"
+    ],
+    "category": "print",
+    "created": "2026-10-28T08:27:10.529+10:00"
+  },
+  {
+    "url": "https://www.reuters.com/graphics/EUROPE-WEATHER/WILDFIRE-LAND/lgpdbgknrpo/",
+    "text": "How Europe's emptying countryside is fuelling a new wildfire crisis",
+    "outlet": "Reuters",
+    "comments": "Reuters analysed aerial and satellite imagery in the area affected by the megafire, reviewed land cover inventories and ownership records, and interviewed more than a dozen wildfire experts, forestry officials and landowners to understand how changes to the landscape and the way it is managed increase Spain’s vulnerability.",
+    "tags": [
+      "fire",
+      "3d",
+      "scrolly",
+      "datavis",
+      "mapping",
+      "bushfires",
+      "spain",
+      "europe"
+    ],
+    "category": "datavis",
+    "created": "2026-10-28T08:36:41.644+10:00"
+  },
+  {
+    "url": "https://mapoftheweek.substack.com/p/map-of-the-100-famous-views-of-edo",
+    "text": "Map of the 100 Famous Views of Edo",
+    "outlet": "Map of the Week",
+    "tags": [
+      "art",
+      "edo"
+    ],
+    "category": "datavis",
+    "created": "2026-10-29T08:40:20.539+10:00"
+  },
+  {
+    "url": "https://www.newyorker.com/magazine/2026/10/19/the-first-social-network",
+    "text": "In rural Argentina, isolated residents exchange messages over AM radio",
+    "outlet": "New Yorker",
+    "comments": "The program about to start was called “Mensajes al Poblador Rural,” or “Messages to the Rural Settler.” Several times each day, major AM-radio stations in Argentina broadcast short personal messages intended for residents of its remote and sparsely populated regions, most of them pastoralists who otherwise have little or no way of communicating with one another, or with the outside world. As long as a message can reach the nearest radio station—whether via phone call, WhatsApp, or a scrawled note delivered by hand—it is read aloud during that day’s programming. Every night, Pereyra listened at the same time, hoping to receive a brief update from his family members, most of whom worked on ranches scattered across thousands of square miles.",
+    "tags": [
+      "networking",
+      "communication",
+      "radio"
+    ],
+    "category": "article",
+    "created": "2026-10-29T14:59:04.599+10:00"
+  },
+  {
+    "url": "https://illustratedjournalism.substack.com/p/sketching-the-no-kings-rally",
+    "text": "Sketching the No Kings rally",
+    "outlet": "Illustrated Journalism",
+    "tags": [
+      "Sketching",
+      "journalism",
+      "illustratedjournalism"
+    ],
+    "category": "article",
+    "created": "2026-10-30T03:24:10.206+10:00"
+  },
+  {
+    "url": "https://daily.jstor.org/londons-railway-for-the-dead/",
+    "text": "London’s railway for the dead",
+    "outlet": "Jstor",
+    "comments": "The final journey for London’s dead, circa 1860, was a trip on the London Necropolis Railway. The train would take the corpse and the accompanying mourners out of the city to the sprawling Brookwood Cemetery, where they had their pick of two stations: one for Anglicans, one for Non-Conformists. The deceased rode first, second, or third class (to avoid posthumous intermingling of rich and poor).",
+    "tags": [
+      "academic",
+      "jstor",
+      "death",
+      "dead",
+      "cemetary"
+    ],
+    "category": "article",
+    "created": "2026-10-30T08:49:56.710+10:00"
+  },
+  {
+    "url": "https://perthirtysix.com/how-the-heck-do-touchscreens-work",
+    "text": "How the heck do touchscreens work?",
+    "outlet": "Perthirtysix",
+    "comments": "How your finger becomes part of the circuit, and how a grid of invisible wires tracks it.",
+    "tags": [
+      "explainer",
+      "datavis",
+      "touchscreens"
+    ],
+    "category": "datavis",
+    "created": "2026-10-30T08:56:25.414+10:00"
+  },
+  {
+    "url": "https://theconversation.com/proceeds-of-crime-how-polymer-banknotes-were-invented-34642",
+    "text": "Proceeds of crime: how polymer banknotes were invented",
+    "outlet": "The Conversation",
+    "comments": "The Reserve Bank of Australia (RBA) and CSIRO’s 20-year “bank project” resulted in the introduction of the polymer banknote – the first ever of its kind, and the most secure form of currency in the world.",
+    "tags": [
+      "Convo",
+      "explainer",
+      "history",
+      "banknote"
+    ],
+    "category": "article",
+    "created": "2026-11-01T20:59:43.443+10:00"
+  },
+  {
+    "url": "https://drdavidwbell.substack.com/p/the-pipe-and-the-kernel",
+    "text": "The Pipe and the Kernel",
+    "outlet": "Lady Lovelace's Objection",
+    "tags": [
+      "history",
+      "unix",
+      "linux",
+      "programming",
+      "c",
+      "operating system"
+    ],
+    "category": "article",
+    "created": "2026-11-03T08:22:57.365+10:00"
+  },
+  {
+    "url": "https://www.smithsonianmag.com/history/story-how-mcdonalds-first-got-its-start-180960931/",
+    "text": "The story of how McDonald’s first got its start",
+    "outlet": "Smithsonian",
+    "comments": "To begin with, the brothers analyzed their business receipts to identify the best sellers, and slashed their menu from twenty-five items to the nine most popular items, nixing the pricey and labor-intensive barbeque. Dick deviously posed as a freelance writer and ventured into Los Angeles to sleuth out trade secrets from the candy industry. In a hand-operated confectioner’s cone used to form peppermint patties, he found inspiration. Dick enlisted a mechanically minded friend to fashion an automatic condiment dispenser that doled out a precise squirt of ketchup or mustard at the push of a button. A mechanized press allowed for the quick formation of beef into patties. To keep up with demand for milk shakes, Dick and Mac purchased eight state-of-the-art blenders called Multimixers, which allowed them to churn out frothy drinks—five at a time per machine. Surplus could be stored in the fridge, ready for the asking. Crucially, in the brothers’ new business model, the customer was not allowed to request substitutions. Offering choice, the brothers said, dashed the speed.",
+    "tags": [
+      "history",
+      "mcdonalds",
+      "fast food"
+    ],
+    "category": "article",
+    "created": "2026-11-03T08:35:19.862+10:00"
+  },
+  {
+    "url": "https://www.bloomberg.com/graphics/2026-inflation-price-index/",
+    "text": "\"Outside of oil and AI, the inflation picture is more nuanced\"",
+    "outlet": "Bloomberg",
+    "comments": "Bloomberg Economics has compiled an alternative view on price trends based on millions of data points. It doesn’t suggest inflation has been tamed. But it does signal that drivers of price growth aren’t widespread, with arrows pointing down as well as up.",
+    "tags": [
+      "inflation",
+      "iran",
+      "oil",
+      "groceries",
+      "ai",
+      "cost",
+      "classification"
+    ],
+    "category": "article",
+    "created": "2026-11-03T08:44:08.333+10:00"
+  },
+  {
+    "url": "https://www.katjahoyer.uk/p/through-the-nazi-lens",
+    "text": "Through the Nazi lens",
+    "outlet": "Zeitgeist",
+    "comments": "The result was that many of us grew up with an image of the Nazi era not a million miles away from the one the regime itself had wanted to project. Long columns of soldiers marching in rigid formation. Perfect young boys and girls in uniforms, ecstatically following their Führer into his future. Order. Discipline. Design.",
+    "tags": [
+      "nazis",
+      "propaganda",
+      "imagery",
+      "order"
+    ],
+    "category": "article",
+    "created": "2026-11-03T09:06:28.993+10:00"
+  },
+  {
+    "url": "https://www.mapillary.com/",
+    "text": "Street-level images for all",
+    "outlet": "Mapillary",
+    "tags": [
+      "map",
+      "data",
+      "street",
+      "gis",
+      "mapping",
+      "location"
+    ],
+    "category": "tool",
+    "created": "2026-11-03T11:48:51.923+10:00"
+  },
+  {
+    "url": "https://animationobsessive.substack.com/p/animating-traditional-pottery-in",
+    "text": "Animating traditional pottery in India",
+    "outlet": "Animation Obsessive",
+    "comments": "Godawan is an Indian whiskey brand named after the endangered Godawan, or Great Indian Bustard. For years, the brand has fought to save the species. It hired Eeksaurus to make a film about that effort, and to explain why the Godawan needs protection. To do it, Eeksaurus invented a mind-bending technique: animation based on traditional pottery.",
+    "tags": [
+      "Animation",
+      "stop motion",
+      "pottery"
+    ],
+    "category": "article",
+    "created": "2026-11-03T19:04:33.037+10:00"
+  },
+  {
+    "url": "https://kieranhealy.org/blog/archives/2026/10/25/dogs-of-new-york-shapes-and-sizes-edition/",
+    "text": "Dogs of New York, shapes and sizes edition",
+    "outlet": "Kieran Healy",
+    "tags": [
+      "dogs",
+      "choropleth",
+      "maps",
+      "nyc"
+    ],
+    "category": "datavis",
+    "created": "2026-11-04T09:37:15.632+10:00"
+  },
+  {
+    "url": "https://www.pmc.gov.au/sites/default/files/foi-logs/foi-2026-233.pdf",
+    "text": "The Australian prime minister has challenge coins",
+    "outlet": "Freedom of Information Request",
+    "tags": [
+      "foi",
+      "challenge coins",
+      "design"
+    ],
+    "category": "other",
+    "created": "2026-11-05T08:40:32.746+10:00"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/Gus_(tortoise)",
+    "text": "Gus (tortoise)",
+    "outlet": "Wikipedia",
+    "comments": "Gus is a 104-year-old gopher tortoise living at the Nova Scotia Museum of Natural History, considered to be an icon of Halifax. He has been asserted to be the world's oldest living gopher tortoise.",
+    "tags": [
+      "wikipedia",
+      "tortoise"
+    ],
+    "category": "other",
+    "created": "2026-11-05T11:59:17.561+10:00"
+  },
+  {
+    "url": "https://daily.jstor.org/how-the-phone-book-taught-america-to-ask-for-answers/",
+    "text": "How the phone book taught America to ask for answers",
+    "outlet": "Jstor",
+    "comments": "For over a century, the physical phone book could be found everywhere, yet seemingly belonged nowhere: a book without a genre, at once mundane and mysterious, raising questions that vexed courts and corporations alike. In print, it’s all but vanished, though it lingers in the names of the websites and search engines that replaced it, the data they were built from, and the way we’ve learned to interact with information.",
+    "tags": [
+      "information",
+      "academic",
+      "jstor",
+      "phones"
+    ],
+    "category": "article",
+    "created": "2026-11-05T12:37:06.394+10:00"
+  },
+  {
+    "url": "https://pudding.cool/2026/11/pi/",
+    "text": "The afterlife of pi",
+    "outlet": "The Pudding",
+    "tags": [
+      "maths",
+      "pi",
+      "shanks",
+      "random walk",
+      "datavis"
+    ],
+    "category": "datavis",
+    "created": "2026-11-05T15:36:51.022+10:00"
+  },
+  {
+    "url": "https://youtu.be/kKt46Lch2bo",
+    "text": "Why do office chairs have five legs?",
+    "outlet": "Rabbit Hole",
+    "tags": [
+      "Explainer",
+      "questions",
+      "history",
+      "physics"
+    ],
+    "category": "video",
+    "created": "2026-11-08T20:35:46.070+10:00"
+  },
+  {
+    "url": "https://www.newyorker.com/culture/the-lede/how-france-took-over-basketball",
+    "text": "How France took over basketball",
+    "outlet": "New Yorker",
+    "comments": "The country spent decades building a development system to cultivate the tallest and most talented kids. Now the best player in the world is French, and its national team poses a serious threat to U.S. Olympic dominance.",
+    "tags": [
+      "Sport",
+      "basketball",
+      "New Yorker",
+      "france"
+    ],
+    "category": "article",
+    "created": "2026-11-08T20:58:34.449+10:00"
+  },
+  {
+    "url": "https://www.counting-stuff.com/exploratory-data-analysis-cant-be-automated-away/",
+    "text": "Exploratory data analysis can't be automated away",
+    "outlet": "Counting Stuff",
+    "comments": "LLMs with coding loops can iterate and run through checklists and stuff. But the problem is that what looks correct versus weird is entirely depends on what you intend to do. Since math formulae will happily calculate with any values you shove into them, the interpretation comes from us. Why are we looking at this data? Do we know how that data was generated and collected? Do we have an idea of where we should be directing our attention? All of those questions, and more, should be bouncing around your head as you poke and prod and explore what's going on in different fields. No LLM can, in a vacuum, answer any of these questions because they're purely an invention of our individual human minds.",
+    "tags": [
+      "llms",
+      "analysis",
+      "data",
+      "ai",
+      "analysis"
+    ],
+    "category": "article",
+    "created": "2026-11-09T08:27:06.491+10:00"
+  },
+  {
+    "url": "https://www.bloomberg.com/graphics/2026-ganges-satellite-data-water-quality/",
+    "text": "Inside our satellite analysis of the Ganges",
+    "outlet": "Bloomberg",
+    "comments": "Due to these limitations, we built our own dataset using freely accessible satellite imagery. The European Space Agency’s Sentinel-2 and the Landsat program, run by NASA and the US Geological Survey, have collected images across the river every few days since the mid 2010s. We use measurements from both satellites to build a consistent, decade-long record for nearly 2,000 kilometers of the main river, from the Himalayan foothills to the border with Bangladesh.",
+    "tags": [
+      "data",
+      "analysis",
+      "bloomberg",
+      "ganges",
+      "india",
+      "pollution",
+      "sattelite"
+    ],
+    "category": "datavis",
+    "created": "2026-11-09T08:28:46.449+10:00"
+  },
+  {
+    "url": "https://vimeo.com/1241981102",
+    "text": "I made a film in Excel",
+    "outlet": "Maria Tomazou",
+    "tags": [
+      "video",
+      "excel",
+      "animation"
+    ],
+    "category": "video",
+    "created": "2026-11-09T08:32:02.825+10:00"
+  },
+  {
+    "url": "https://www.graphsaboutreligion.com/p/why-dont-religious-nones-want-kids",
+    "text": "Why don’t religious nones want kids?",
+    "outlet": "Graphs About Religion",
+    "comments": "Most surveys are not particularly good at digging into the reasons why people aren’t reproducing anymore. However, we have a great new addition to the discourse about fertility because Pew has posted their American Trends Panel 147 on the Association of Religion Data Archives. The first line of the summary tells the whole story: “The purpose of this study is to discover why people choose not to have children, exploring factors like career, finances, world concerns, or personal choice.”",
+    "tags": [
+      "religion",
+      "fertility",
+      "children",
+      "survey"
+    ],
+    "category": "article",
+    "created": "2026-11-09T09:12:28.450+10:00"
+  },
+  {
+    "url": "https://www.abc.net.au/news/2026-11-09/mitta-mitta-couple-weather-data-63-years-bom-weather-station/107345098",
+    "text": "After 63 years recording Mitta Mitta's weather, couple wants the BOM to replace them",
+    "outlet": "ABC News",
+    "comments": "After 63 years of recording the weather from the same house in north-east Victoria's Mitta Mitta Valley, Ernie and Merrillyn Cole are asking the Bureau of Meteorology (BOM) to install an automatic weather station so they can take a break. \n\nThe Coles are now in their 80s and want to travel more, but they are worried about the maintenance of accurate local weather records.",
+    "tags": [
+      "weather",
+      "data collection",
+      "rainfall",
+      "bom",
+      "australia",
+      "abc"
+    ],
+    "category": "article",
+    "created": "2026-11-09T10:20:17.471+10:00"
+  },
+  {
+    "url": "https://datascienceconfidential.github.io/r/graphics/2026/10/26/space-filling-curves.html",
+    "text": "Battles and space-filling (Hilbert) curves",
+    "outlet": "Data Science Confidential",
+    "comments": "One way to visualise battles over time is to make a 2D graph with time on one axis and location on another axis. But how do you plot a 2D location on a 1D line? One answer is to use a space-filling curve, which in this case will be a curve which snakes all over the map, visiting every location once. This won’t necessarily preserve the relationship between points (points which are close together in 2D could be far apart in 1D) but at least points which are close together in 1D are guaranteed to be close together in 2D.",
+    "tags": [
+      "hilbert curve",
+      "spatial",
+      "datavis",
+      "dimension reduction",
+      "guide",
+      "tutorial"
+    ],
+    "category": "article",
+    "created": "2026-11-11T08:20:30.908+10:00"
+  },
+  {
+    "url": "https://aestheticsforbirds.com/2026/11/10/reading-the-writing-on-the-wall-how-to-appreciate-wildstyle-graffiti/",
+    "text": "Reading the writing on the wall: how to Appreciate Wildstyle graffiti",
+    "outlet": "Aesthetics for Birds",
+    "comments": "I want to offer some strategies with which one might go about trying to read pieces that, at first, might strike the viewer as unreadable. Most wildstyle pieces are meant to be read, and can be appreciated more if you can read them, rather than just seeing a bunch of colors and lines.",
+    "tags": [
+      "graffiti",
+      "art"
+    ],
+    "category": "article",
+    "created": "2026-11-11T08:30:25.445+10:00"
+  },
+  {
+    "url": "https://source.coop/",
+    "text": "The Cooperative Data Publishing Utility",
+    "outlet": "source.coop",
+    "comments": "Data publishing at any scale for everyone.\nUpload, share, and access data without needing to build or maintain your own infrastructure.",
+    "tags": [
+      "data",
+      "hosting",
+      "publishing"
+    ],
+    "category": "tool",
+    "created": "2026-11-11T08:57:10.713+10:00"
+  },
+  {
+    "url": "https://sqlartist.github.io/posts/the-watchmaker-building-a-mechanical-watch-in-a-database/",
+    "text": "The Watchmaker: building a mechanical watch in a database",
+    "outlet": "sqlartist",
+    "comments": "This article was meant to be about SQL Server 2025. It still mostly is. But halfway through I had to pack my bags and move house to PostgreSQL, and I want to explain why. I also want to ask the SQL Server team a straight question.\n\nBy the end, a database had designed a 26 mm watch movement of 34 parts, checked that no two parts share space, worked out by itself how to take it apart, and run it for a minute. Every tick was computed in SQL.",
+    "tags": [
+      "sql",
+      "coding",
+      "mechanical watch"
+    ],
+    "category": "article",
+    "created": "2026-11-11T09:36:13.100+10:00"
+  },
+  {
+    "url": "https://www.economist.com/graphic-detail/2026/11/10/our-analysis-of-the-leaked-russian-death-toll-in-ukraine",
+    "text": "Analysis of the leaked Russian death toll in Ukraine",
+    "outlet": "The Economist",
+    "comments": "Rosstat’s database included 450,100 recorded deaths marked with a war-related code. Even that is likely to be an undercount, since deaths take months to process, meaning recent ones will not yet be included. Adjusting for such delays, Silent Crow estimates that 504,000 Russian soldiers had died by August 28th this year. The toll has roughly doubled every year of the war. At current trends, about 230,000 Russian men may be killed this year",
+    "tags": [
+      "russia",
+      "ukraine",
+      "war",
+      "deaths"
+    ],
+    "category": "datavis",
+    "created": "2026-11-11T10:08:28.599+10:00"
+  },
+  {
+    "url": "https://github.com/VicenteVivan/geo-clip",
+    "text": "Geo Clip",
+    "outlet": "Github",
+    "comments": "GeoCLIP addresses the challenges of worldwide image geo-localization by introducing a novel CLIP-inspired approach that aligns images with geographical locations, achieving state-of-the-art results on geo-localization and GPS to vector representation on benchmark datasets (Im2GPS3k, YFCC26k, GWS15k, and the Geo-Tagged NUS-Wide Dataset). Our location encoder models the Earth as a continuous function, learning semantically rich, CLIP-aligned features that are suitable for geo-localization. Additionally, our location encoder architecture generalizes, making it suitable for use as a pre-trained GPS encoder to aid geo-aware neural architectures.",
+    "tags": [
+      "geolocation",
+      "gis",
+      "maps",
+      "python",
+      "ai",
+      "machine learning"
+    ],
+    "category": "tool",
+    "created": "2026-11-11T12:27:10.436+10:00"
+  },
+  {
+    "url": "https://e-means.github.io/",
+    "text": "e-means: outperforming k-means in one-tenth the epochs",
+    "outlet": "Swann Bessa",
+    "comments": "I’m excited to open-source e-means: a modern, robust k-means algorithm developed at Meta FAIR. A replacement of Lloyd's algorithm, e-means delivers a ~10× speedup in both epochs and wall-clock time while achieving lower loss.",
+    "tags": [
+      "clustering",
+      "data"
+    ],
+    "category": "tool",
+    "created": "2026-11-11T12:57:05.083+10:00"
+  },
+  {
+    "url": "https://www.theguardian.com/society/ng-interactive/2026/nov/15/forgotten-australians-trauma-childrens-homes-orphanages-ntwnfb",
+    "text": "‘I’m still trying to find out who I am’: the little-understood plight of Forgotten Australians",
+    "outlet": "The Guardian",
+    "comments": "They number more than half a million, yet the ongoing trauma from their time in orphanages and institutions remains poorly known",
+    "tags": [
+      "photography",
+      "graun"
+    ],
+    "category": "article",
+    "created": "2026-11-15T09:12:01.832+10:00"
+  },
+  {
+    "url": "https://www.economist.com/interactive/graphic-detail/2026/11/13/how-badly-did-republican-gerrymandering-fail",
+    "text": "How badly did Republican gerrymandering fail?",
+    "outlet": "The Economist",
+    "comments": "The actual seat-by-seat tallies have trickled in slowly, as many races where Republicans were heavy favourites wound up with razor-thin margins. Now that almost all are known, we can calculate a gerrymandering scorecard by working out how each party would have fared had maps from 2024 remained in effect. We find that Republican gerrymandering gains were miniscule.",
+    "tags": [
+      "election",
+      "comet chart"
+    ],
+    "category": "datavis",
+    "created": "2026-11-16T08:18:20.363+10:00"
+  },
+  {
+    "url": "https://nymag.com/intelligencer/article/charles-porch-openai-sam-altman-instagram-gwyneth-paltrow.html",
+    "text": "Charles Porch is rich, super-connected, and tasked with getting celebrities (and everyone else) to not hate AI so much",
+    "outlet": "Nymag",
+    "comments": "Altman had hired Porch in 2025 to do for OpenAI what he had done so successfully for Instagram for more than a decade: persuade famous people in Hollywood and beyond to use and partner with the platform and help the tech company be culturally relevant.",
+    "tags": [
+      "ai",
+      "tech",
+      "networking"
+    ],
+    "category": "article",
+    "created": "2026-11-16T09:20:15.246+10:00"
+  },
+  {
+    "url": "https://ourworldindata.org/no-matter-how-you-ask-more-americans-are-negative-than-positive-about-ai",
+    "text": "No matter how you ask, more Americans are negative than positive about AI",
+    "outlet": "Our World in Data",
+    "comments": "\"What surprised me is how consistent the overall result is. Every survey finds that more Americans have a negative view of AI than a positive one.\"",
+    "tags": [
+      "survey",
+      "data",
+      "ai"
+    ],
+    "category": "datavis",
+    "created": "2026-11-16T11:41:02.930+10:00"
+  },
+  {
+    "url": "https://newlinesmag.com/reportage/reversing-turkeys-falling-birth-rates-will-take-more-than-erdogan-is-offering/",
+    "text": "Addressing falling fertility takes more than subsidies, Turkey edition",
+    "outlet": "New Lines",
+    "comments": "Low birth rates are a global predicament. Nearly the entire OECD faces fertility rates below replacement level. The lone exception is Israel, which is buoyed by high birth rates in an ultra-Orthodox Jewish community that also receives state assistance. And governments that have allocated large sums to pronatalist policies — like Hungary, with over 5% of its GDP, or South Korea, which has spent over $280 billion on pronatalist policies since the mid-2000s — have not been able to reverse the decline in fertility rates.",
+    "tags": [
+      "fertility",
+      "birth rates",
+      "subsidies",
+      "policy"
+    ],
+    "category": "article",
+    "created": "2026-11-17T08:28:44.412+10:00"
+  },
+  {
+    "url": "https://data.kyivcity.gov.ua/dataset/statystyka-povitrianykh-tryvoh-u-misti-kyievi",
+    "text": "Data on air/drone alarms in Kyiv",
+    "outlet": "Kyiv city data portal",
+    "tags": [
+      "data",
+      "json",
+      "ukraine",
+      "drones",
+      "alerts",
+      "gov data"
+    ],
+    "category": "other",
+    "created": "2026-11-17T08:33:47.873+10:00"
+  },
+  {
+    "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+    "text": "Religious composition by country, 2010-2070",
+    "outlet": "Pew",
+    "comments": "This sortable table shows the recent religious makeup of 201 countries and territories as well as projections of their future makeup.  \n\nPew Research Center’s 2010 and 2020 estimates are based on more than 2,700 censuses and surveys.",
+    "tags": [
+      "population",
+      "surveys",
+      "census",
+      "religion",
+      "pew"
+    ],
+    "category": "other",
+    "created": "2026-11-19T13:21:38.219+10:00"
+  },
+  {
+    "url": "https://www.onesix.ai/insights/identity-resolution",
+    "text": "Same person, five records: what actually works in identity resolution",
+    "outlet": "One Six",
+    "tags": [
+      "snowflake",
+      "ai",
+      "matching",
+      "entities"
+    ],
+    "category": "article",
+    "created": "2026-11-19T14:03:47.610+10:00"
+  },
+  {
+    "url": "https://www.graphsaboutreligion.com/p/how-much-less-religious-is-australia",
+    "text": "How much less religious is Australia than the U.S.?",
+    "outlet": "Graphs About Religion",
+    "comments": "he average Australian is much less likely to show up at a house of worship this weekend compared to the average American. Down under, 57% of Aussies indicate that their attendance level is never. That’s 24 percentage points higher than the American sample in the GSS. In total, 71% of Australians are going to a church, synagogue, or mosque less than once a year. For Americans, that share is 44%.",
+    "tags": [
+      "religion",
+      "church",
+      "attendance"
+    ],
+    "category": "article",
+    "created": "2026-11-20T08:17:36.496+10:00"
+  },
+  {
+    "url": "https://retractionwatch.com/2026/11/19/prompt-injection-ai-llm-peer-review-published-papers/",
+    "text": "Prompt injection hidden inside a chart!",
+    "outlet": "Retraction watch",
+    "comments": "Sleuth Nick Brown found this instruction tucked into a figure in a preprint, in a tiny font size and color that matched the color of the graph exactly, making it difficult to spot with the naked eye.",
+    "tags": [
+      "prompt injection",
+      "ai",
+      "retraction watch"
+    ],
+    "category": "article",
+    "created": "2026-11-20T08:34:49.479+10:00"
+  },
+  {
+    "url": "https://blog.cloudflare.com/clairic-extraction-model/",
+    "text": "Clairic, a \"System One\" class of extraction models",
+    "outlet": "Cloudlfare",
+    "comments": "Most model tasks ask for one of three kinds of output: a number, a choice from a fixed set, or open-ended text. Clairic handles the first, returning numbers with an 80% range, and also pulls typed values like names, dates and lists out of the input. Clef handles the second: it picks among options and returns a probability for each. LLMs handle the third. We call Clairic and Clef System One models because they answer in a single pass, without reasoning or generating tokens. They charge only for input and typically respond in under a second, while an LLM that reasons through the same step takes several seconds.",
+    "tags": [
+      "AI",
+      "extraction",
+      "type one model"
+    ],
+    "category": "tool",
+    "created": "2026-11-20T12:27:15.374+10:00"
+  },
+  {
+    "url": "https://blog.cloudflare.com/open-clairic/",
+    "text": "Clairic and Clairic-flash are now open-weight",
+    "outlet": "Cloudflare",
+    "comments": "We decided to go back to the drawing board with Clairic and redesigned our architecture, differentiating this new version of Clairic from our preview release. For ordinary text and number extraction fields, we now use parallel slot autoregressive generation instead of a single forward pass. Each field uses the tokens it has already written to choose its next token, then stops at its own end marker. All the fields advance together in the serving batch, still giving lightning-fast latency per request. This boosted our accuracy in extraction for both text and images, and the trade-off in accuracy offsets the small latency cost. For computation, estimation, and extraction use cases, we trained special heads that can handle estimates, forecasts, durations, calculated dates, and explicit arithmetic.",
+    "tags": [
+      "ai",
+      "extraction",
+      "workers",
+      "cloudflare"
+    ],
+    "category": "tool",
+    "created": "2026-11-20T12:33:11.096+10:00"
+  },
+  {
+    "url": "https://youtu.be/_BBJl6LwHlU",
+    "text": "A graphic designer for A24 talks through famous movie posters",
+    "outlet": "Youtube",
+    "comments": "We tracked the eyes of 40 people on some of the most famous movie posters ever created to see how they were designed to capture our attention. A24 poster designer, Juan Luis Garcia, breaks down the heat maps and data of posters like Jurassic Park, Interstellar, Weapons and more to highlight the design psychology behind what makes each effective and how they hook you in.",
+    "tags": [
+      "Figma",
+      "design",
+      "posters",
+      "tricks"
+    ],
+    "category": "video",
+    "created": "2026-11-21T22:47:55.642+10:00"
+  },
+  {
+    "url": "https://www.reuters.com/graphics/IRAN-CRISIS/ILLUSTRATED/jnvwdgmnrpw/",
+    "text": "Another powerful illustrated story from Reuters",
+    "tags": [
+      "iran",
+      "women",
+      "illustration",
+      "monochrome"
+    ],
+    "category": "article",
+    "created": "2026-11-23T08:33:20.296+10:00"
+  },
+  {
+    "url": "https://github.com/ACoci86/roughMaps",
+    "text": "roughMaps - turn any place into a hand-drawn(esque) map",
+    "outlet": "Github",
+    "comments": "Turn any place into a hand-drawn map, right in your browser. 48 looks, from watercolor to treasure map.",
+    "tags": [
+      "mapping",
+      "javascript",
+      "rough js",
+      "maps",
+      "gis"
+    ],
+    "category": "tool",
+    "created": "2026-11-24T08:05:01.116+10:00"
+  },
+  {
+    "url": "https://www.graphsaboutreligion.com/p/catholics-are-going-to-church-lessand",
+    "text": "Catholics are going to church less - and voting Republican more",
+    "outlet": "Graphs about Religion",
+    "comments": "Cutting the data by ethnicity is eye opening",
+    "tags": [
+      "religion",
+      "catholicism",
+      "partisanship",
+      "voter behaviour",
+      "united states politics"
+    ],
+    "category": "article",
+    "created": "2026-11-24T08:18:47.619+10:00"
+  },
+  {
+    "url": "https://www.theguardian.com/sport/ng-interactive/2026/nov/23/chess-world-championship-ai",
+    "text": "\"The lesson of chess, for anyone trying to understand what artificial intelligence does, is that it removes the sense of human superiority from an activity and it reinscribes that activity as sport\"",
+    "outlet": "The Guardian",
+    "comments": "There are other essential lessons about AI that chess can teach the world. The first is that artificial intelligence has serious limits. One of the reasons the current champion Gukesh is so strong is that his coach, the grandmaster Vishnu Prasanna, banned him from using AI until he was a strong player. The AI, he knew, would be a crutch, a way of unlearning. The old-fashioned analysis was essential for the growth of the mind. AI is easy to master after you’ve figured out how to think.",
+    "tags": [
+      "chess",
+      "ai",
+      "sport"
+    ],
+    "category": "article",
+    "created": "2026-11-24T09:55:11.929+10:00"
+  },
+  {
+    "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+    "text": "\"Inkling 2 Mini is a looped transformer, running the middle layers of the model three times for every token. This allows the model to apply more reasoning and reach the right answer with fewer tokens\"",
+    "outlet": "Thinking Machines",
+    "comments": "nkling 2 Mini is a Mixture-of-Experts model with 26.4B total parameters, 3.4B active, and 5.4B weight activations per token to account for looping. Looping allows the model to reason longer without writing its reasoning down, which matters for monitoring: our ability to oversee and understand what the model does by reading its chain of thought (CoT).",
+    "tags": [
+      "ai",
+      "inkling",
+      "looping",
+      "transformer",
+      "looped"
+    ],
+    "category": "tool",
+    "created": "2026-11-24T13:55:38.829+10:00"
+  },
+  {
+    "url": "https://ikashnitsky.phd/2026/half-empty/",
+    "text": "Are people really into agentic commerce?",
+    "outlet": "Ilya Kashnitsky",
+    "comments": "Plotting conditional probabilities creates a classic selection illusion because the reader (being just a human) cannot immediately see how each successive step along the probability line is shrinking the pool of the remaining people who are subject to experiencing the next transition probability.",
+    "tags": [
+      "survival",
+      "stats",
+      "chart",
+      "conditional probability"
+    ],
+    "category": "datavis",
+    "created": "2026-11-26T08:48:55.574+10:00"
+  },
+  {
+    "url": "https://www.abc.net.au/news/2026-11-27/first-new-hotel-development-in-decades-for-kalgoorlie/107109164",
+    "text": "Outback city's first new hotel in decades being manufactured 4,600km away",
+    "outlet": "ABC News",
+    "comments": "The modules are to be shipped in late December from Malaysia to Fremantle and trucked nearly 600 kilometres to Kalgoorlie-Boulder, where installation will require a 300-tonne crane.",
+    "tags": [
+      "pre fab",
+      "construction",
+      "factory"
+    ],
+    "category": "article",
+    "created": "2026-11-27T09:47:14.339+10:00"
+  },
+  {
+    "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+    "text": "Inkling 2 Mini, a fast, powerful model that’s small enough to run on your laptop",
+    "outlet": "Thinking Machines",
+    "comments": "Inkling 2 Mini is a looped transformer, running the middle layers of the model three times for every token. This allows the model to apply more reasoning and reach the right answer with fewer tokens, especially on tasks such as agentic coding that depend on reasoning quality. Inkling 2 Mini leads every open-weights model with less than 100B total parameters on benchmarks such as DeepSWE v1.1 (48.2%) and Vals Index v2.2 (46.5%). It runs faster than similarly performing models as well",
+    "tags": [
+      "model",
+      "ai",
+      "transformer",
+      "looped transformer"
+    ],
+    "category": "tool",
+    "created": "2026-11-27T09:48:33.955+10:00"
+  },
+  {
+    "url": "https://slopstrap.mikelacher.com/",
+    "text": "Make your site look hastily vibecoded",
+    "outlet": "Slopstrap",
+    "comments": "Simple components you can copy-paste into your site to make it look like it was generated by a water-guzzling, nascent machine-god",
+    "tags": [
+      "vibe coding",
+      "ai",
+      "slop"
+    ],
+    "category": "tool",
+    "created": "2026-12-01T08:37:14.155+10:00"
+  },
+  {
+    "url": "https://www.worksinprogress.news/p/the-greatest-architect-youve-never",
+    "text": "A photoessay of buidings by Kamil Khan Mumtaz, \"the world's best architect\"",
+    "outlet": "Works in Progress",
+    "comments": "‘I’ve found that there is a huge reservoir of desire, sympathy, and love for our traditional values, forms, architecture, and culture, altogether. But there’s a general kind of impression that these things can’t be done any more, there are no craftsmen who can do this.’",
+    "tags": [
+      "architecture",
+      "design",
+      "modernism",
+      "pakistan"
+    ],
+    "category": "photo",
+    "created": "2026-12-01T08:42:06.076+10:00"
+  },
+  {
+    "url": "https://www.equator.org/articles/caste-ceiling-hindutva-meghwanshi",
+    "text": "\"The RSS has recruited millions of Dalits to the Hindu Right – but it will never accept us as equals\"",
+    "outlet": "Equator",
+    "comments": "Today, there are millions of Dalit swayamsevaks, or volunteers, in the RSS – a dramatic transformation of the social composition and political strategy of Hindutva. Blocs of Dalit voters, who compose more than 15% of the electorate, used to be an enduring obstacle to the political success of the BJP, but today they aid its success at the polls. In the watershed 2014 elections that brought Narendra Modi to power, the party doubled its vote share among Dalits, from 12 to 24%.",
+    "tags": [
+      "hindutva",
+      "caste",
+      "india",
+      "dalit",
+      "brahmin"
+    ],
+    "category": "article",
+    "created": "2026-12-01T13:21:09.182+10:00"
+  },
+  {
+    "url": "https://github.com/allenai/olmicro",
+    "text": "olmicro",
+    "outlet": "Github",
+    "comments": "Olmicro is a fully open, controlled suite of five hybrid base language models from Ai2, from 275M to 2.7B parameters, released with every intermediate checkpoint. This repository has the code to train, resume, evaluate, convert and run them. For the models themselves (architecture, data, hyperparameters and evaluations), see the tech report.",
+    "tags": [
+      "ai",
+      "tiny model",
+      "small model",
+      "local"
+    ],
+    "category": "tool",
+    "created": "2026-12-01T14:44:40.418+10:00"
+  },
+  {
+    "url": "https://placesjournal.org/article/the-case-against-autopilot/",
+    "text": "The case against Autopilot",
+    "outlet": "Places Journal",
+    "comments": "\"Every aspect of Tesla’s driving automation strategy came together in the plaintiffs’ case. The company consistently oversold the capability of its system, ignored industry best practices in limiting system activation to domains it was designed for, added only the most minimal form of driver monitoring, rejected the National Transportation Safety Board’s recommendations, and, in the most charitable possible interpretation, set up an opaque system of vehicle data management that police, regulators, and grieving families struggled to use to understand the truth. The only way to obtain justice for anyone hurt by Tesla’s claims of Autopilot safety and near-autonomous capability was by hiring one of the few people alive capable of hacking the system at a hardware level — and, according to greentheonly, even that was no longer possible on Teslas made after 2023.\"",
+    "tags": [
+      "Tesla",
+      "autonomous driving",
+      "data"
+    ],
+    "category": "article",
+    "created": "2026-12-07T08:35:41.958+10:00"
+  },
+  {
+    "url": "https://allenai.org/blog/molmo3",
+    "text": "Molmo 3: bringing 3D Understanding and Grounding to an open Vision-language Model",
+    "outlet": "AllenAi",
+    "comments": "We're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2's general image and video understanding capabilities.",
+    "tags": [
+      "ai",
+      "model",
+      "open weight",
+      "3d model",
+      "vision model"
+    ],
+    "category": "tool",
+    "created": "2026-12-07T09:11:14.930+10:00"
+  },
+  {
+    "url": "https://e61.in/australias-political-media-diet-2026/",
+    "text": "Australia's political media diet 2026",
+    "outlet": "e61",
+    "comments": "Drawing on a survey of 5,000 Australians, this report, produced with the UNSW Resilient Democracy Lab, maps Australians’ media diets – who they listen to, where they get their information on policy and politics, and what shapes their worldviews.",
+    "tags": [
+      "survey",
+      "media",
+      "democracy"
+    ],
+    "category": "article",
+    "created": "2026-12-10T08:35:56.892+10:00"
+  },
+  {
+    "url": "https://www.bloomberg.com/graphics/2026-israeli-settlers-west-bank/",
+    "text": "'Settlers taking Palestinian homes put Israel on a path to crisis'",
+    "outlet": "Bloomberg",
+    "comments": "New roads and outposts are carrying the Hilltop Youth deeper into the West Bank. Gadi Eisenkot, set to become Israel’s new prime minister, has vowed to crack down on this minority group, which he has called “Jewish terrorists.”",
+    "tags": [
+      "bloomberg",
+      "mapping",
+      "israel",
+      "palestine",
+      "settlement"
+    ],
+    "category": "datavis",
+    "created": "2026-12-10T09:29:34.364+10:00"
+  }
+]

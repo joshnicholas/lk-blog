@@ -14,9 +14,12 @@
         <li>
             <a rel="me" href='https://joshnicholas.com/'>scribbles</a>
         </li >
+        <!-- Superseded: links now live on the same page as the blog (see
+             src/routes/+page.svelte), so this no longer points anywhere new.
         <li>
             <a href='https://links.joshnicholas.com/'>links</a>
         </li >
+        -->
         <li>
             <a href='/'>blog</a>
         </li >
@@ -79,6 +82,9 @@
         list-style: none;
         padding: 0;
         margin: 0;
+        /* Matches the site repo's nav exactly, so the bar reads identically
+           when moving between joshnicholas.com and this site. */
+        font-size: var(--bar-font-size);
     }
 
     /* app.css sets `a { font-weight: 700 }` globally, which wins over the

@@ -4,9 +4,15 @@
 
 @layer base {
 	:root {
+		/* Palette copied over from the linklog repo as part of merging the two
+		   sites onto one page — see archive/app.css.pre-merge for the previous
+		   brown/peach (light) and black/white (dark) scheme this replaced. */
 		--accent-color: #ffbb95;
-		--bg: #944700;
+		--bg: #4e6d4f;
 		--fg: var(--accent-color);
+		/* Matches the site repo's --bar-font-size exactly so the nav bar reads
+		   identically when hopping between joshnicholas.com and this site. */
+		--bar-font-size: 0.9rem;
 	}
 
 	html {
@@ -47,16 +53,23 @@
 	}
 
 	input,
+	select,
 	textarea {
-		border: 1px solid black;
+		border: 1px solid var(--accent-color);
 		padding: 0.5rem;
 		outline: none;
+		/* Browser default for <select> (and plain <input>/<textarea> on some
+		   platforms) is a white/system background, which clashed against the
+		   page background once that stopped being a light colour. */
+		background-color: var(--bg);
+		color: var(--fg);
 	}
 
 	input:focus,
+	select:focus,
 	textarea:focus {
 		outline: none;
-		border: 1px solid black;
+		border: 1px solid var(--accent-color);
 	}
 
 	img,
@@ -180,6 +193,10 @@
 		font-size: 1rem;
 	}
 
+	/* Dark-mode override retired when the linklog palette was copied over —
+	   linklog only ever had one fixed scheme, so the combined page now does
+	   too. Left commented out (not deleted) in case a dark variant of the
+	   new palette is wanted later.
 	@media (prefers-color-scheme: dark) {
 		:root {
 			--bg: #000;
@@ -239,4 +256,5 @@
 			background: var(--accent-color);
 		}
 	}
+	*/
 }

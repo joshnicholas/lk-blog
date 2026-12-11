@@ -26,6 +26,7 @@
 		<h1 class="text-xl font-bold">Posts</h1>
 		<div class="flex gap-4">
 			<a href="/cms/new">New post</a>
+			<a href="/cms/links/new">Add link</a>
 			<a href="/cms/logout">Logout</a>
 		</div>
 	</div>
