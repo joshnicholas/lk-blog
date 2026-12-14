@@ -992,5 +992,18 @@
     ],
     "category": "datavis",
     "created": "2026-12-10T09:29:34.364+10:00"
+  },
+  {
+    "url": "https://cars.interrobang.ro/",
+    "text": "Bucharest's traffic jam",
+    "outlet": "Interro Bang",
+    "comments": "While the city's main road infrastructure barely changed, the number of cars kept climbing. Year after year, more vehicles squeezed onto the same streets, leaving less and less room to move.",
+    "tags": [
+      "Datavis",
+      "cars",
+      "traffic"
+    ],
+    "category": "datavis",
+    "created": "2026-12-14T10:47:00.063+10:00"
   }
 ]
