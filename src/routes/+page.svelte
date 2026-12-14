@@ -73,7 +73,11 @@
 
 	function onQueryInput() {
 		page = 0;
-		if (query.trim()) ensureSearchData();
+		if (query.trim()) {
+			ensureSearchData();
+		} else {
+			selectedCategory = 'all';
+		}
 	}
 
 	function onCategoryChange() {
@@ -83,11 +87,29 @@
 	function clearQuery() {
 		query = '';
 		page = 0;
+		selectedCategory = 'all';
 	}
 
 	function formatDate(created) {
 		const [year, month, day] = created.slice(0, 10).split('-');
 		return `${day}/${month}/${year}`;
+	}
+
+	// A day's entries are sorted newest-first regardless of kind, so a post
+	// and links on the same day can be interleaved. Splitting into runs of
+	// consecutive same-kind entries lets each run get its own date heading,
+	// rather than one heading shared across a post and a links list.
+	function splitIntoRuns(entries) {
+		const runs = [];
+		for (const entry of entries) {
+			const last = runs[runs.length - 1];
+			if (last && last.kind === entry.kind) {
+				last.entries.push(entry);
+			} else {
+				runs.push({ kind: entry.kind, entries: [entry] });
+			}
+		}
+		return runs;
 	}
 </script>
 
@@ -106,14 +128,16 @@
 			>
 		{/if}
 	</div>
-	<div class="select-wrapper">
-		<select bind:value={selectedCategory} onchange={onCategoryChange}>
-			<option value="all">all</option>
-			{#each data.usedCategories as category (category)}
-				<option value={category}>{category}</option>
-			{/each}
-		</select>
-	</div>
+	{#if isSearching}
+		<div class="select-wrapper">
+			<select bind:value={selectedCategory} onchange={onCategoryChange}>
+				<option value="all">all</option>
+				{#each data.usedCategories as category (category)}
+					<option value={category}>{category}</option>
+				{/each}
+			</select>
+		</div>
+	{/if}
 </div>
 
 {#snippet linkItem(entry, showDate = false)}
@@ -185,14 +209,18 @@
 	<p>No posts yet. Check back soon!</p>
 {:else}
 	{#each visibleGroups as group (group.date)}
-		<h2>{dayLabel(group.date)}</h2>
-		<div class="entries">
-			{#each group.entries as item (item.kind === 'post' ? item.post.slug : item.link.url + item.created)}
-				{#if item.kind === 'post'}
-					<Post post={item.post} />
-				{:else}
-					{@render linkItem(item.link)}
-				{/if}
+		<div class="day-group">
+			{#each splitIntoRuns(group.entries) as run, runIndex (run.kind + runIndex)}
+				<h2>{dayLabel(group.date)}{run.kind === 'link' ? ' - links' : ''}</h2>
+				<div class="entries">
+					{#each run.entries as item (item.kind === 'post' ? item.post.slug : item.link.url + item.created)}
+						{#if item.kind === 'post'}
+							<Post post={item.post} showDate={false} />
+						{:else}
+							{@render linkItem(item.link)}
+						{/if}
+					{/each}
+				</div>
 			{/each}
 		</div>
 	{/each}
@@ -201,7 +229,7 @@
 <style>
 	.controls {
 		margin-bottom: 1.5rem;
-		padding-top: 2em;
+		padding-top: 0.75em;
 	}
 
 	.search-wrapper {
@@ -314,6 +342,26 @@
 		text-align: left;
 	}
 
+	/* Echoes the nav bar's horizontal rule (border-top: 2px solid
+	   currentColor) in colour, at half its thickness, and at the same
+	   opacity as the h2 day headings — separates one day's grouping
+	   (which may itself contain a post block and a links block) from
+	   the next. The rule is a pseudo-element in normal flow, not an
+	   actual border or opacity on .day-group itself, so it doesn't sit
+	   on top of (or dim) the content above it. */
+	.day-group:not(:last-child) {
+		margin-bottom: 1rem;
+	}
+
+	.day-group:not(:last-child)::after {
+		content: '';
+		display: block;
+		width: 50%;
+		margin: 1.5rem auto 0;
+		border-bottom: 1px solid var(--accent-color);
+		opacity: 0.6;
+	}
+
 	.entries .entry-row {
 		position: relative;
 		margin-bottom: 0.5rem;
@@ -336,7 +384,7 @@
 	}
 
 	.entry-outlet {
-		color: var(--accent-color);
+		color: white;
 	}
 
 	.dash {

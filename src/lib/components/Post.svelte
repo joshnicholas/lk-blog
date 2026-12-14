@@ -1,5 +1,5 @@
 <script>
-	let { post } = $props();
+	let { post, showDate = true } = $props();
 
 	function formatDate(dateString) {
 		const date = new Date(dateString);
@@ -13,16 +13,17 @@
 
 <article>
 	<div>{@html post.content}</div>
-	<div class="date-wrapper">
-		<small class="post-date">{formatDate(post.created)}</small>
-	</div>
+	{#if showDate}
+		<div class="date-wrapper">
+			<small class="post-date">{formatDate(post.created)}</small>
+		</div>
+	{/if}
 </article>
 
 
   <style>
         article {
-                margin-bottom: 4rem;
-                padding-bottom: 2rem;
+                margin-bottom: 2rem;
                 position: relative;
 				text-align: justify;
         }
