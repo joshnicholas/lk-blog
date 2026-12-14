@@ -1005,5 +1005,18 @@
     ],
     "category": "datavis",
     "created": "2026-12-14T10:47:00.063+10:00"
+  },
+  {
+    "url": "https://pudding.cool/2026/12/santa/",
+    "text": "Visualising more than 50k letters to Santa",
+    "outlet": "The Pudding",
+    "comments": "For over 100 years, USPS Operation Santa has enlisted the public to answer letters to the North Pole. Today, anyone can go online and adopt a letter and fulfill a wish list.\n\nI explored all 52,109 letters posted in 2025 to see what was inside.",
+    "tags": [
+      "Santa",
+      "text",
+      "datavis"
+    ],
+    "category": "datavis",
+    "created": "2026-12-14T10:49:06.444+10:00"
   }
 ]
