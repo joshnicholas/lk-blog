@@ -171,8 +171,10 @@ export async function addScribble({ buffer, title, date }) {
 // `scribbleImage_1`, ... File fields alongside the rest of the post form.
 export async function addScribblesFromFormData(formData, { title, date }) {
 	const count = parseInt(formData.get('scribbleCount')?.toString() || '0', 10);
+	console.log(`[scribbles] addScribblesFromFormData: scribbleCount=${formData.get('scribbleCount')} parsed=${count} title="${title}" date=${date}`);
 	for (let i = 0; i < count; i++) {
 		const file = formData.get(`scribbleImage_${i}`);
+		console.log(`[scribbles] scribbleImage_${i}: type=${typeof file} isString=${typeof file === 'string'}`);
 		// Not `instanceof File`: on Vercel, request.formData()'s File
 		// constructor isn't reference-identical to the global File this
 		// module sees, so instanceof silently (and incorrectly) fails even
