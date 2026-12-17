@@ -1033,5 +1033,21 @@
     ],
     "category": "tool",
     "created": "2026-12-17T11:05:59.381+10:00"
+  },
+  {
+    "url": "https://github.com/ml-explore/mlx-examples/tree/main/whisper",
+    "text": "mlx-whisper (speech recognition)",
+    "outlet": "Github",
+    "comments": "Speech recognition with Whisper in MLX. Whisper is a set of open source speech recognition models from OpenAI, ranging from 39 million to 1.5 billion parameters.",
+    "tags": [
+      "github",
+      "speech recognition",
+      "mlx",
+      "whisper",
+      "transcription",
+      "python"
+    ],
+    "category": "tool",
+    "created": "2026-12-17T11:08:14.283+10:00"
   }
 ]
