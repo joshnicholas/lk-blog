@@ -1,6 +1,5 @@
 <script>
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
 	import Nav from '$lib/components/nav.svelte';
 	import { page } from '$app/state';
 
@@ -52,10 +51,4 @@
 
 
 </div>
-
-
-<!-- <svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head> -->
-
 

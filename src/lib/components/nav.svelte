@@ -32,8 +32,8 @@
         <li>
             <a rel="me" href='https://joshnicholas.com/about'>about</a>
         </li >
-        <li>
-            <!-- <a href='https://links.joshnicholas.com/rss'>links rss</a>
+        <!-- <li>
+            <a href='https://links.joshnicholas.com/rss'>links rss</a>
         </li >
         <li>
             <a href='/feed.xml'>blog rss</a>
