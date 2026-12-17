@@ -43,6 +43,7 @@
 	<form
 		method="POST"
 		action="?/save"
+		enctype="multipart/form-data"
 		class="flex flex-col gap-3"
 		use:enhance={({ formData }) => {
 			submitting = true;
