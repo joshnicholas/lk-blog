@@ -16,7 +16,12 @@ export async function POST({ request, cookies }) {
 	const formData = await request.formData();
 	const file = formData.get('file');
 
-	if (!file || !(file instanceof File)) {
+	// Not `instanceof File`: on Vercel, request.formData()'s File
+	// constructor isn't always reference-identical to the global File this
+	// module sees, so instanceof can silently (and incorrectly) fail even
+	// for a genuine file. A form field value is always either a string or a
+	// file-like object per the Fetch spec, so ruling out string is enough.
+	if (!file || typeof file === 'string') {
 		return json({ error: 'No file provided' }, { status: 400 });
 	}
 
