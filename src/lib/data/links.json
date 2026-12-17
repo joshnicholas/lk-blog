@@ -1018,5 +1018,20 @@
     ],
     "category": "datavis",
     "created": "2026-12-14T10:49:06.444+10:00"
+  },
+  {
+    "url": "https://github.com/pyannote",
+    "text": "pyannote (Speaker diarisation)",
+    "outlet": "Github",
+    "comments": "Speaker diarization is the process of automatically partitioning the audio recording of a conversation into segments and labeling them by speaker, answering the question \"who spoke when?\". As the foundational layer of conversational AI, speaker diarization provides high-level insights for human-human and human-machine conversations, and unlocks a wide range of downstream applications: meeting transcription, call center analytics, voice agents, video dubbing.",
+    "tags": [
+      "ai",
+      "transcription",
+      "diarisation",
+      "diarization",
+      "speakers"
+    ],
+    "category": "tool",
+    "created": "2026-12-17T11:05:59.381+10:00"
   }
 ]
