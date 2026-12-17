@@ -42,16 +42,18 @@
 
 	<form
 		method="POST"
-		enctype="multipart/form-data"
 		class="flex flex-col gap-3"
 		use:enhance={({ formData }) => {
 			submitting = true;
 			// Scribbles queued via the "Scrib" checkbox only get sent to the
 			// site repo now, as part of this same request - not at image
 			// upload time - so they never outlive a post that wasn't saved.
+			// These are just repo paths (the images were already saved to
+			// static/uploads/raw/ at upload time), so this stays tiny
+			// regardless of image size - the server fetches the actual bytes
+			// from GitHub by path (see addScribblesFromFormData).
 			const pending = editor.getPendingScribbles();
-			console.log('[cms/new] submitting with pending scribbles:', pending.map((f) => f.name));
-			pending.forEach((file, i) => formData.append(`scribbleImage_${i}`, file, file.name));
+			pending.forEach((path, i) => formData.append(`scribblePath_${i}`, path));
 			formData.set('scribbleCount', String(pending.length));
 			return async ({ update }) => {
 				await update();

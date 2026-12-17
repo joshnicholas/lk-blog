@@ -43,15 +43,16 @@
 	<form
 		method="POST"
 		action="?/save"
-		enctype="multipart/form-data"
 		class="flex flex-col gap-3"
 		use:enhance={({ formData }) => {
 			submitting = true;
 			// Scribbles queued via the "Scrib" checkbox only get sent to the
 			// site repo now, as part of this same request - not at image
-			// upload time.
+			// upload time. These are just repo paths (the images were
+			// already saved to static/uploads/raw/ at upload time), so this
+			// stays tiny regardless of image size.
 			const pending = editor.getPendingScribbles();
-			pending.forEach((file, i) => formData.append(`scribbleImage_${i}`, file, file.name));
+			pending.forEach((path, i) => formData.append(`scribblePath_${i}`, path));
 			formData.set('scribbleCount', String(pending.length));
 			return async ({ update }) => {
 				await update();

@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import Anthropic from '@anthropic-ai/sdk';
 import { env } from '$env/dynamic/private';
-import { commitFile, getFileContent, triggerWorkflow } from '$lib/server/github.js';
+import { commitFile, getFileContent, getFileBuffer, triggerWorkflow } from '$lib/server/github.js';
 
 // The art/scribbles site this feature publishes to, kept separate from this
 // app's own repo (configured via GITHUB_OWNER/GITHUB_REPO).
@@ -167,22 +167,19 @@ export async function addScribble({ buffer, title, date }) {
 }
 
 // Adds every scribble queued on the CmsEditor (see getPendingScribbles) for
-// one post-save request - submitted as `scribbleCount` + `scribbleImage_0`,
-// `scribbleImage_1`, ... File fields alongside the rest of the post form.
+// one post-save request - submitted as `scribbleCount` + `scribblePath_0`,
+// `scribblePath_1`, ... repo-path strings (static/uploads/raw/... in this
+// app's own repo, saved there at upload time). Fetching the actual bytes by
+// path here, server-to-server, means this request never carries image data
+// itself, however large the source photo was.
 export async function addScribblesFromFormData(formData, { title, date }) {
 	const count = parseInt(formData.get('scribbleCount')?.toString() || '0', 10);
 	console.log(`[scribbles] addScribblesFromFormData: scribbleCount=${formData.get('scribbleCount')} parsed=${count} title="${title}" date=${date}`);
 	for (let i = 0; i < count; i++) {
-		const file = formData.get(`scribbleImage_${i}`);
-		console.log(`[scribbles] scribbleImage_${i}: type=${typeof file} isString=${typeof file === 'string'}`);
-		// Not `instanceof File`: on Vercel, request.formData()'s File
-		// constructor isn't reference-identical to the global File this
-		// module sees, so instanceof silently (and incorrectly) fails even
-		// for a genuine file. A form field value is always either a string
-		// or a file-like object per the Fetch spec, so ruling out string is
-		// enough.
-		if (!file || typeof file === 'string') continue;
-		const buffer = Buffer.from(await file.arrayBuffer());
+		const path = formData.get(`scribblePath_${i}`)?.toString();
+		console.log(`[scribbles] scribblePath_${i}=${path}`);
+		if (!path) continue;
+		const buffer = await getFileBuffer(path);
 		await addScribble({ buffer, title, date });
 	}
 }

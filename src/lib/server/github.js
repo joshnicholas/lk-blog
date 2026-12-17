@@ -62,6 +62,17 @@ export async function getFileContent(path, target) {
 	}
 }
 
+// Like getFileContent, but returns the raw bytes instead of decoding as
+// utf-8 text - required for binary files (images), where text-decoding
+// would corrupt the data.
+export async function getFileBuffer(path, target) {
+	const octokit = client();
+	const { owner, repo } = resolveTarget(target);
+	const { data } = await octokit.rest.repos.getContent({ owner, repo, path });
+	if (Array.isArray(data) || !data.content) throw new Error(`${path} is not a file`);
+	return Buffer.from(data.content, 'base64');
+}
+
 export async function deleteFile(path, message, target) {
 	const octokit = client();
 	const { owner, repo } = resolveTarget(target);

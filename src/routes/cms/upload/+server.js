@@ -15,6 +15,7 @@ export async function POST({ request, cookies }) {
 
 	const formData = await request.formData();
 	const file = formData.get('file');
+	const original = formData.get('original');
 
 	// Not `instanceof File`: on Vercel, request.formData()'s File
 	// constructor isn't always reference-identical to the global File this
@@ -40,7 +41,8 @@ export async function POST({ request, cookies }) {
 			return json({ error: 'Image too large after compression (max 5MB)' }, { status: 400 });
 		}
 
-		const filename = `${Date.now()}.webp`;
+		const stamp = Date.now();
+		const filename = `${stamp}.webp`;
 		const isVercel = !!process.env.VERCEL;
 
 		if (isVercel) {
@@ -51,7 +53,21 @@ export async function POST({ request, cookies }) {
 			writeFileSync(`${dir}/${filename}`, buffer);
 		}
 
-		return json({ success: true, url: `/uploads/${filename}`, width: info.width, height: info.height });
+		// Saved untouched (no resizing/recompression) so a genuine full-size
+		// copy always exists, not just the compressed thumbnail above.
+		// Always via the GitHub API, even in local dev - mirrors the scrib
+		// pipeline's own always-real-commit behaviour - so it can be fetched
+		// back server-side by path alone later (see getFileBuffer), without
+		// ever needing to send these bytes through a second, larger request.
+		let rawPath;
+		if (original && typeof original !== 'string') {
+			const rawBuffer = Buffer.from(await original.arrayBuffer());
+			const rawName = `${stamp}_${original.name}`;
+			rawPath = `static/uploads/raw/${rawName}`;
+			await commitFile(rawPath, rawBuffer, `Add raw image: ${rawName}`);
+		}
+
+		return json({ success: true, url: `/uploads/${filename}`, width: info.width, height: info.height, rawPath });
 	} catch (error) {
 		console.error('Upload error:', error);
 		return json({ error: error.message || 'Upload failed' }, { status: 500 });

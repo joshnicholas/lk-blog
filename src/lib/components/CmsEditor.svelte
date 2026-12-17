@@ -15,21 +15,20 @@
 	let uploadStatusOk = $state(true);
 	let uploading = $state(false);
 	let addToScribbles = $state(false);
-	// Original (uncompressed) files for every image uploaded in this
-	// session, regardless of whether "Scrib" was checked at the time. What
-	// actually gets sent to the site repo is gated on whether "Scrib" is
-	// checked at save time (see getPendingScribbles), not on its state at
-	// each individual upload - and not until the post is actually saved, so
-	// scribbles never outlive a post that didn't end up being saved.
-	// Deliberately NOT $state: nothing re-renders off this list, and Svelte
-	// 5's reactivity wraps pushed objects in a Proxy, which breaks the
-	// browser's internal Blob/File brand check inside FormData.append() -
-	// it then silently stringifies the file ("[object File]") instead of
-	// attaching it as a binary part.
-	let uploadedOriginals = [];
+	// Repo paths (static/uploads/raw/...) of the raw-backup copy saved for
+	// every image uploaded in this session, regardless of whether "Scrib"
+	// was checked at the time. What actually gets sent to the site repo is
+	// gated on whether "Scrib" is checked at save time (see
+	// getPendingScribbles), not on its state at each individual upload -
+	// and not until the post is actually saved, so scribbles never outlive
+	// a post that didn't end up being saved. Just path strings, not the
+	// image bytes themselves - the post-save request only needs to tell the
+	// server where to fetch them from (see addScribblesFromFormData),
+	// keeping that request tiny regardless of image size.
+	let uploadedRawPaths = [];
 
 	export function getPendingScribbles() {
-		return addToScribbles ? uploadedOriginals : [];
+		return addToScribbles ? uploadedRawPaths : [];
 	}
 
 	async function setSelection(start, end) {
@@ -120,6 +119,32 @@
 		fileLabel = fileInput.files[0] ? fileInput.files[0].name : '';
 	}
 
+	// Vercel's serverless functions reject request bodies over 4.5MB (a
+	// hard platform limit, not configurable). This request carries the raw
+	// original on its own (not bundled with the rest of the post), so it's
+	// only a risk for an unusually large source photo - leave some headroom
+	// under the limit for the compressed thumbnail and multipart overhead.
+	const RAW_SIZE_LIMIT = 4 * 1024 * 1024;
+
+	// Fallback for a source photo too large to send untouched: compresses
+	// down to something safely under the limit instead of skipping the
+	// backup entirely - still far larger/higher-quality than the 600px
+	// blog-embed thumbnail, just not byte-identical to the original.
+	// Retries at a lower quality/size if needed, so it can't 413 regardless
+	// of source size.
+	async function compressForScrib(file) {
+		const SAFE_MAX_BYTES = 3.5 * 1024 * 1024;
+		let maxDimension = 2400;
+		let quality = 0.9;
+		let blob = await compressImage(file, maxDimension, quality);
+		while (blob.size > SAFE_MAX_BYTES && (quality > 0.5 || maxDimension > 1200)) {
+			if (quality > 0.5) quality -= 0.1;
+			else maxDimension = Math.round(maxDimension * 0.8);
+			blob = await compressImage(file, maxDimension, quality);
+		}
+		return new File([blob], file.name, { type: 'image/jpeg' });
+	}
+
 	async function uploadImage() {
 		const file = fileInput.files[0];
 		if (!file) {
@@ -132,11 +157,14 @@
 		uploadStatus = 'Compressing...';
 
 		const compressed = await compressImage(file);
+		const rawTooLarge = file.size > RAW_SIZE_LIMIT;
+		const original = rawTooLarge ? await compressForScrib(file) : file;
 
 		uploadStatus = 'Uploading...';
 
 		const formData = new FormData();
 		formData.append('file', compressed, file.name);
+		formData.append('original', original, file.name);
 
 		try {
 			const response = await fetch('/cms/upload', { method: 'POST', body: formData });
@@ -148,8 +176,10 @@
 				await insertAtCursor(img, img.length);
 				fileInput.value = '';
 				fileLabel = '';
-				uploadedOriginals.push(file);
-				uploadStatus = `Uploaded: ${result.url}`;
+				if (result.rawPath) uploadedRawPaths.push(result.rawPath);
+				uploadStatus = rawTooLarge
+					? `Uploaded: ${result.url} (backup compressed - original was too large)`
+					: `Uploaded: ${result.url}`;
 				uploadStatusOk = true;
 			} else {
 				uploadStatus = 'Upload failed: ' + (result.error || 'Unknown error');
