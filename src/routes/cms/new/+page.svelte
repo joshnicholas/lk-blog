@@ -2,12 +2,28 @@
 	import { enhance } from '$app/forms';
 	import CmsEditor from '$lib/components/CmsEditor.svelte';
 
+	// Defaults the date picker to "today" in Melbourne regardless of the
+	// browser's own timezone, matching the Melbourne-local convention
+	// generatePostTimestamp() already uses for post ids/created timestamps.
+	function melbourneToday() {
+		const parts = new Intl.DateTimeFormat('en-CA', {
+			timeZone: 'Australia/Melbourne',
+			year: 'numeric',
+			month: '2-digit',
+			day: '2-digit'
+		}).formatToParts(new Date());
+		const lookup = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+		return `${lookup.year}-${lookup.month}-${lookup.day}`;
+	}
+
 	let { form } = $props();
 
 	let header = $state(form?.header ?? '');
 	let content = $state(form?.content ?? '');
 	let tags = $state(form?.tags ?? '');
+	let date = $state(form?.date ?? melbourneToday());
 	let submitting = $state(false);
+	let editor;
 </script>
 
 <svelte:head>
@@ -27,15 +43,21 @@
 	<form
 		method="POST"
 		class="flex flex-col gap-3"
-		use:enhance={() => {
+		use:enhance={({ formData }) => {
 			submitting = true;
+			// Scribbles queued via the "Scrib" checkbox only get sent to the
+			// site repo now, as part of this same request - not at image
+			// upload time - so they never outlive a post that wasn't saved.
+			const pending = editor.getPendingScribbles();
+			pending.forEach((file, i) => formData.append(`scribbleImage_${i}`, file, file.name));
+			formData.set('scribbleCount', String(pending.length));
 			return async ({ update }) => {
 				await update();
 				submitting = false;
 			};
 		}}
 	>
-		<CmsEditor bind:header bind:content bind:tags />
+		<CmsEditor bind:this={editor} bind:header bind:content bind:tags bind:date />
 		<button type="submit" disabled={submitting}>{submitting ? 'Saving...' : 'Add Post'}</button>
 	</form>
 </div>

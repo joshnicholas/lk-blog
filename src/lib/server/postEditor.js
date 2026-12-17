@@ -36,12 +36,27 @@ function melbourneOffset(date) {
 	return `${sign}${String(Math.abs(hours)).padStart(2, '0')}:00`;
 }
 
-// Matches createPostId() convention used site-wide: DDMMYYYYHHmmss, Melbourne local time
-export function generatePostTimestamp(date = new Date()) {
+// Matches createPostId() convention used site-wide: DDMMYYYYHHmmss, Melbourne local time.
+// dateOverride (a 'YYYY-MM-DD' string, e.g. from the CMS's date picker) replaces just the
+// calendar date, keeping the current time-of-day so the id's seconds still stay unique.
+export function generatePostTimestamp(date = new Date(), dateOverride) {
 	const p = melbourneParts(date);
+	let offset = melbourneOffset(date);
+
+	if (dateOverride) {
+		const [year, month, day] = dateOverride.split('-');
+		p.year = year;
+		p.month = month;
+		p.day = day;
+		// Recomputed for the overridden date (UTC noon safely lands within the
+		// same Melbourne calendar day) so the DST offset matches that date
+		// rather than today's, e.g. backdating across a DST boundary.
+		offset = melbourneOffset(new Date(`${dateOverride}T12:00:00Z`));
+	}
+
 	const id = `${p.day}${p.month}${p.year}${p.hour}${p.minute}${p.second}`;
 	const ms = String(date.getMilliseconds()).padStart(3, '0');
-	const created = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}.${ms}${melbourneOffset(date)}`;
+	const created = `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}.${ms}${offset}`;
 	return { id, created };
 }
 
@@ -80,6 +95,17 @@ export function withHeader(header, body) {
 // Reproduces the exact frontmatter format used by every existing post file
 export function buildFileContent({ id, created, updated, tags, body }) {
 	return `---\nid: '${id}'\ncreated: '${created}'\nupdated: '${updated}'\ntags: '${tags}'\n---\n${body}\n`;
+}
+
+const SCRIB_TITLE_RE = /<span class="scrib-title">([\s\S]*?)<\/span>/;
+
+// Pulls out the line marked with the CMS's 'st' ("scrib title") button, so a
+// scribble added from this post can have its own Title distinct from the
+// post's header. Falls back to the header when no line was marked.
+export function extractScribTitle(rawContent, header) {
+	const match = (rawContent || '').match(SCRIB_TITLE_RE);
+	const title = match ? match[1].trim() : '';
+	return title || (header || '').trim();
 }
 
 const HEADER_RE = /^<p class="header">(.*?)<\/p>\s*/;

@@ -1,13 +1,15 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { writePostFileLocally } from '$lib/posts.js';
 import { commitFile } from '$lib/server/github.js';
+import { addScribblesFromFormData } from '$lib/server/scribbles.js';
 import {
 	generatePostTimestamp,
 	renderContent,
 	withHeader,
 	detectAutoTags,
 	mergeTags,
-	buildFileContent
+	buildFileContent,
+	extractScribTitle
 } from '$lib/server/postEditor.js';
 
 export const actions = {
@@ -16,12 +18,33 @@ export const actions = {
 		const header = data.get('header')?.toString() ?? '';
 		const rawContent = data.get('content')?.toString() ?? '';
 		const tags = data.get('tags')?.toString() ?? '';
+		const date = data.get('date')?.toString() || undefined;
 
 		if (!rawContent.trim()) {
-			return fail(400, { error: 'Content is required', header, content: rawContent, tags });
+			return fail(400, { error: 'Content is required', header, content: rawContent, tags, date });
 		}
 
-		const { id, created } = generatePostTimestamp();
+		// Run before saving the post at all: if any queued scribble fails
+		// (e.g. a missing/invalid ANTHROPIC_API_KEY), the whole post save
+		// should fail rather than saving a post with a scribble silently
+		// missing.
+		try {
+			await addScribblesFromFormData(data, {
+				title: extractScribTitle(rawContent, header),
+				date: date || new Date().toISOString().slice(0, 10)
+			});
+		} catch (error) {
+			console.error('Add scribble error:', error);
+			return fail(500, {
+				error: `Failed to add scribble: ${error.message || error}`,
+				header,
+				content: rawContent,
+				tags,
+				date
+			});
+		}
+
+		const { id, created } = generatePostTimestamp(new Date(), date);
 		const body = withHeader(header, renderContent(rawContent));
 		const tagsString = mergeTags(detectAutoTags(body), tags);
 		const fileContent = buildFileContent({ id, created, updated: created, tags: tagsString, body });
@@ -34,7 +57,7 @@ export const actions = {
 			}
 		} catch (error) {
 			console.error('Save post error:', error);
-			return fail(500, { error: error.message || 'Failed to save post', header, content: rawContent, tags });
+			return fail(500, { error: error.message || 'Failed to save post', header, content: rawContent, tags, date });
 		}
 
 		throw redirect(303, '/cms');

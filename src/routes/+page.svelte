@@ -111,6 +111,15 @@
 		}
 		return runs;
 	}
+
+	// Flattened across day boundaries (rather than nested group → run) so the
+	// separator between runs can be applied uniformly, including between a
+	// post run and a links run on the same day, not just between days.
+	const visibleRuns = $derived(
+		visibleGroups.flatMap((group) =>
+			splitIntoRuns(group.entries).map((run) => ({ date: group.date, kind: run.kind, entries: run.entries }))
+		)
+	);
 </script>
 
 <div class="controls">
@@ -208,20 +217,18 @@
 {:else if visibleGroups.length === 0}
 	<p>No posts yet. Check back soon!</p>
 {:else}
-	{#each visibleGroups as group (group.date)}
-		<div class="day-group">
-			{#each splitIntoRuns(group.entries) as run, runIndex (run.kind + runIndex)}
-				<h2>{dayLabel(group.date)}{run.kind === 'link' ? ' - links' : ''}</h2>
-				<div class="entries">
-					{#each run.entries as item (item.kind === 'post' ? item.post.slug : item.link.url + item.created)}
-						{#if item.kind === 'post'}
-							<Post post={item.post} showDate={false} />
-						{:else}
-							{@render linkItem(item.link)}
-						{/if}
-					{/each}
-				</div>
-			{/each}
+	{#each visibleRuns as run, runIndex (run.kind + runIndex)}
+		<div class="run-block">
+			<h2>{dayLabel(run.date)}</h2>
+			<div class="entries">
+				{#each run.entries as item (item.kind === 'post' ? item.post.slug : item.link.url + item.created)}
+					{#if item.kind === 'post'}
+						<Post post={item.post} showDate={false} />
+					{:else}
+						{@render linkItem(item.link)}
+					{/if}
+				{/each}
+			</div>
 		</div>
 	{/each}
 {/if}
@@ -344,16 +351,17 @@
 
 	/* Echoes the nav bar's horizontal rule (border-top: 2px solid
 	   currentColor) in colour, at half its thickness, and at the same
-	   opacity as the h2 day headings — separates one day's grouping
-	   (which may itself contain a post block and a links block) from
-	   the next. The rule is a pseudo-element in normal flow, not an
-	   actual border or opacity on .day-group itself, so it doesn't sit
-	   on top of (or dim) the content above it. */
-	.day-group:not(:last-child) {
+	   opacity as the h2 day headings — separates every run (a run being
+	   one post, or one consecutive stretch of links) from the next, so a
+	   post and a links run on the same day get a divider too, not just
+	   different days. The rule is a pseudo-element in normal flow, not an
+	   actual border or opacity on .run-block itself, so it doesn't sit on
+	   top of (or dim) the content above it. */
+	.run-block:not(:last-child) {
 		margin-bottom: 1rem;
 	}
 
-	.day-group:not(:last-child)::after {
+	.run-block:not(:last-child)::after {
 		content: '';
 		display: block;
 		width: 50%;

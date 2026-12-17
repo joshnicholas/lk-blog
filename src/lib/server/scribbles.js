@@ -165,3 +165,16 @@ export async function addScribble({ buffer, title, date }) {
 
 	return row;
 }
+
+// Adds every scribble queued on the CmsEditor (see getPendingScribbles) for
+// one post-save request - submitted as `scribbleCount` + `scribbleImage_0`,
+// `scribbleImage_1`, ... File fields alongside the rest of the post form.
+export async function addScribblesFromFormData(formData, { title, date }) {
+	const count = parseInt(formData.get('scribbleCount')?.toString() || '0', 10);
+	for (let i = 0; i < count; i++) {
+		const file = formData.get(`scribbleImage_${i}`);
+		if (!(file instanceof File)) continue;
+		const buffer = Buffer.from(await file.arrayBuffer());
+		await addScribble({ buffer, title, date });
+	}
+}

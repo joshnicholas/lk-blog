@@ -1,7 +1,12 @@
 <script>
 	import { tick } from 'svelte';
 
-	let { header = $bindable(''), content = $bindable(''), tags = $bindable('') } = $props();
+	let {
+		header = $bindable(''),
+		content = $bindable(''),
+		tags = $bindable(''),
+		date = $bindable('')
+	} = $props();
 
 	let textareaEl;
 	let fileInput;
@@ -10,6 +15,15 @@
 	let uploadStatusOk = $state(true);
 	let uploading = $state(false);
 	let addToScribbles = $state(false);
+	// Original (uncompressed) files for images uploaded while "Scrib" was
+	// checked. These aren't sent to the site repo until the post itself is
+	// saved (see getPendingScribbles) - not at upload time - so scribbles
+	// never outlive a post that didn't end up being saved.
+	let pendingScribbles = $state([]);
+
+	export function getPendingScribbles() {
+		return pendingScribbles;
+	}
 
 	async function setSelection(start, end) {
 		await tick();
@@ -60,6 +74,12 @@
 			const href = await navigator.clipboard.readText().catch(() => '');
 			insertion = `<p class="boldy"><a href="${href}">${selected}</a></p>`;
 			cursorOffset = selected ? insertion.length : 16 + href.length + 9;
+		} else if (tag === 'st') {
+			// Marks a line as the title to use for the scribble this post's
+			// image gets added as (see extractScribTitle), independent of the
+			// post's own header.
+			insertion = `<span class="scrib-title">${selected}</span>`;
+			cursorOffset = selected ? insertion.length : '<span class="scrib-title">'.length;
 		}
 
 		const newStart = start;
@@ -110,12 +130,6 @@
 
 		const formData = new FormData();
 		formData.append('file', compressed, file.name);
-		if (addToScribbles) {
-			formData.append('scribble', 'true');
-			formData.append('original', file, file.name);
-			formData.append('title', header);
-			formData.append('date', new Date().toISOString().slice(0, 10));
-		}
 
 		try {
 			const response = await fetch('/cms/upload', { method: 'POST', body: formData });
@@ -127,7 +141,12 @@
 				await insertAtCursor(img, img.length);
 				fileInput.value = '';
 				fileLabel = '';
-				uploadStatus = result.scribble ? `Uploaded and added to scribbles: ${result.url}` : `Uploaded: ${result.url}`;
+				if (addToScribbles) {
+					pendingScribbles.push(file);
+					uploadStatus = `Uploaded: ${result.url} (queued for scribbles - saved when you save the post)`;
+				} else {
+					uploadStatus = `Uploaded: ${result.url}`;
+				}
 				uploadStatusOk = true;
 			} else {
 				uploadStatus = 'Upload failed: ' + (result.error || 'Unknown error');
@@ -174,6 +193,11 @@
 	<button type="button" onclick={() => insertTag('center')}>c</button>
 	<button type="button" onclick={() => insertTag('h')}>h</button>
 	<button type="button" onclick={() => insertTag('ha')}>ha</button>
+	<button type="button" onclick={() => insertTag('st')}>st</button>
+	<label class="flex items-center gap-2">
+		Date:
+		<input type="date" name="date" bind:value={date} />
+	</label>
 </div>
 
 <input type="text" name="header" bind:value={header} placeholder="Header..." />

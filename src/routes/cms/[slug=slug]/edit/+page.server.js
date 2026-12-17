@@ -2,6 +2,7 @@ import { error, fail, redirect } from '@sveltejs/kit';
 import { getPostBySlug, writePostFileLocally, deletePostFileLocally } from '$lib/posts.js';
 import { getPostBySlugFromGitHub } from '$lib/server/postsRemote.js';
 import { commitFile, deleteFile } from '$lib/server/github.js';
+import { addScribblesFromFormData } from '$lib/server/scribbles.js';
 import {
 	generatePostTimestamp,
 	renderContent,
@@ -9,7 +10,8 @@ import {
 	detectAutoTags,
 	mergeTags,
 	buildFileContent,
-	splitHeader
+	splitHeader,
+	extractScribTitle
 } from '$lib/server/postEditor.js';
 
 async function loadPost(slug) {
@@ -38,6 +40,7 @@ export const actions = {
 		const header = data.get('header')?.toString() ?? '';
 		const rawContent = data.get('content')?.toString() ?? '';
 		const tags = data.get('tags')?.toString() ?? '';
+		const date = data.get('date')?.toString() || undefined;
 
 		if (!rawContent.trim()) {
 			return fail(400, { error: 'Content is required', header, content: rawContent, tags });
@@ -45,6 +48,24 @@ export const actions = {
 
 		const existing = await loadPost(params.slug);
 		if (!existing) throw error(404, 'Post not found');
+
+		// Run before saving the post at all: if any queued scribble fails
+		// (e.g. a missing/invalid ANTHROPIC_API_KEY), the whole save should
+		// fail rather than saving the post with a scribble silently missing.
+		try {
+			await addScribblesFromFormData(data, {
+				title: extractScribTitle(rawContent, header),
+				date: date || new Date().toISOString().slice(0, 10)
+			});
+		} catch (err) {
+			console.error('Add scribble error:', err);
+			return fail(500, {
+				error: `Failed to add scribble: ${err.message || err}`,
+				header,
+				content: rawContent,
+				tags
+			});
+		}
 
 		const { created } = generatePostTimestamp();
 		const body = withHeader(header, renderContent(rawContent));
