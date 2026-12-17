@@ -171,8 +171,12 @@ export async function addScribble({ buffer, title, date }) {
 // `scribbleImage_1`, ... File fields alongside the rest of the post form.
 export async function addScribblesFromFormData(formData, { title, date }) {
 	const count = parseInt(formData.get('scribbleCount')?.toString() || '0', 10);
+	console.log(`[scribbles] addScribblesFromFormData: scribbleCount=${formData.get('scribbleCount')} parsed=${count}`);
 	for (let i = 0; i < count; i++) {
 		const file = formData.get(`scribbleImage_${i}`);
+		console.log(
+			`[scribbles] scribbleImage_${i}=${file instanceof File ? `File(${file.name}, ${file.size}b)` : String(file)}`
+		);
 		if (!(file instanceof File)) continue;
 		const buffer = Buffer.from(await file.arrayBuffer());
 		await addScribble({ buffer, title, date });

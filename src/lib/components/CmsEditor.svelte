@@ -15,14 +15,16 @@
 	let uploadStatusOk = $state(true);
 	let uploading = $state(false);
 	let addToScribbles = $state(false);
-	// Original (uncompressed) files for images uploaded while "Scrib" was
-	// checked. These aren't sent to the site repo until the post itself is
-	// saved (see getPendingScribbles) - not at upload time - so scribbles
-	// never outlive a post that didn't end up being saved.
-	let pendingScribbles = $state([]);
+	// Original (uncompressed) files for every image uploaded in this
+	// session, regardless of whether "Scrib" was checked at the time. What
+	// actually gets sent to the site repo is gated on whether "Scrib" is
+	// checked at save time (see getPendingScribbles), not on its state at
+	// each individual upload - and not until the post is actually saved, so
+	// scribbles never outlive a post that didn't end up being saved.
+	let uploadedOriginals = $state([]);
 
 	export function getPendingScribbles() {
-		return pendingScribbles;
+		return addToScribbles ? uploadedOriginals : [];
 	}
 
 	async function setSelection(start, end) {
@@ -141,12 +143,8 @@
 				await insertAtCursor(img, img.length);
 				fileInput.value = '';
 				fileLabel = '';
-				if (addToScribbles) {
-					pendingScribbles.push(file);
-					uploadStatus = `Uploaded: ${result.url} (queued for scribbles - saved when you save the post)`;
-				} else {
-					uploadStatus = `Uploaded: ${result.url}`;
-				}
+				uploadedOriginals.push(file);
+				uploadStatus = `Uploaded: ${result.url}`;
 				uploadStatusOk = true;
 			} else {
 				uploadStatus = 'Upload failed: ' + (result.error || 'Unknown error');

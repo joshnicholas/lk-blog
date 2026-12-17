@@ -49,6 +49,7 @@
 			// site repo now, as part of this same request - not at image
 			// upload time - so they never outlive a post that wasn't saved.
 			const pending = editor.getPendingScribbles();
+			console.log('[cms/new] submitting with pending scribbles:', pending.map((f) => f.name));
 			pending.forEach((file, i) => formData.append(`scribbleImage_${i}`, file, file.name));
 			formData.set('scribbleCount', String(pending.length));
 			return async ({ update }) => {
