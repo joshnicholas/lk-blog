@@ -5,11 +5,20 @@ function client() {
 	return new Octokit({ auth: env.GITHUB_TOKEN });
 }
 
+// Every exported function below takes an optional `target` ({owner, repo}) so
+// callers can commit to a different repo (e.g. the scribbles site) with the
+// same token, defaulting to this app's own repo.
+function resolveTarget(target) {
+	return {
+		owner: target?.owner ?? env.GITHUB_OWNER,
+		repo: target?.repo ?? env.GITHUB_REPO
+	};
+}
+
 // content: Buffer or string
-export async function commitFile(path, content, message) {
+export async function commitFile(path, content, message, target) {
 	const octokit = client();
-	const owner = env.GITHUB_OWNER;
-	const repo = env.GITHUB_REPO;
+	const { owner, repo } = resolveTarget(target);
 
 	let sha;
 	try {
@@ -33,24 +42,18 @@ export async function commitFile(path, content, message) {
 }
 
 // Lists files in a directory (name + download_url), no content
-export async function listDirectory(path) {
+export async function listDirectory(path, target) {
 	const octokit = client();
-	const { data } = await octokit.rest.repos.getContent({
-		owner: env.GITHUB_OWNER,
-		repo: env.GITHUB_REPO,
-		path
-	});
+	const { owner, repo } = resolveTarget(target);
+	const { data } = await octokit.rest.repos.getContent({ owner, repo, path });
 	return Array.isArray(data) ? data : [];
 }
 
-export async function getFileContent(path) {
+export async function getFileContent(path, target) {
 	const octokit = client();
+	const { owner, repo } = resolveTarget(target);
 	try {
-		const { data } = await octokit.rest.repos.getContent({
-			owner: env.GITHUB_OWNER,
-			repo: env.GITHUB_REPO,
-			path
-		});
+		const { data } = await octokit.rest.repos.getContent({ owner, repo, path });
 		if (Array.isArray(data) || !data.content) throw new Error(`${path} is not a file`);
 		return Buffer.from(data.content, 'base64').toString('utf-8');
 	} catch (err) {
@@ -59,10 +62,9 @@ export async function getFileContent(path) {
 	}
 }
 
-export async function deleteFile(path, message) {
+export async function deleteFile(path, message, target) {
 	const octokit = client();
-	const owner = env.GITHUB_OWNER;
-	const repo = env.GITHUB_REPO;
+	const { owner, repo } = resolveTarget(target);
 
 	const { data } = await octokit.rest.repos.getContent({ owner, repo, path });
 	await octokit.rest.repos.deleteFile({
@@ -72,5 +74,18 @@ export async function deleteFile(path, message) {
 		message,
 		sha: data.sha,
 		branch: 'main'
+	});
+}
+
+// Manually fires a workflow_dispatch event, e.g. to kick off a downstream
+// site's build/deploy pipeline right away instead of waiting for its cron.
+export async function triggerWorkflow(workflowId, ref = 'main', target) {
+	const octokit = client();
+	const { owner, repo } = resolveTarget(target);
+	await octokit.rest.actions.createWorkflowDispatch({
+		owner,
+		repo,
+		workflow_id: workflowId,
+		ref
 	});
 }

@@ -9,6 +9,7 @@
 	let uploadStatus = $state('');
 	let uploadStatusOk = $state(true);
 	let uploading = $state(false);
+	let addToScribbles = $state(false);
 
 	async function setSelection(start, end) {
 		await tick();
@@ -109,6 +110,12 @@
 
 		const formData = new FormData();
 		formData.append('file', compressed, file.name);
+		if (addToScribbles) {
+			formData.append('scribble', 'true');
+			formData.append('original', file, file.name);
+			formData.append('title', header);
+			formData.append('date', new Date().toISOString().slice(0, 10));
+		}
 
 		try {
 			const response = await fetch('/cms/upload', { method: 'POST', body: formData });
@@ -120,7 +127,7 @@
 				await insertAtCursor(img, img.length);
 				fileInput.value = '';
 				fileLabel = '';
-				uploadStatus = `Uploaded: ${result.url}`;
+				uploadStatus = result.scribble ? `Uploaded and added to scribbles: ${result.url}` : `Uploaded: ${result.url}`;
 				uploadStatusOk = true;
 			} else {
 				uploadStatus = 'Upload failed: ' + (result.error || 'Unknown error');
@@ -138,13 +145,17 @@
 	}
 </script>
 
-<div class="flex items-center gap-3">
+<div class="flex flex-wrap items-center gap-3">
+	<label class="flex items-center gap-1">
+		<input type="checkbox" bind:checked={addToScribbles} />
+		Scrib
+	</label>
 	<input bind:this={fileInput} type="file" accept="image/*" class="hidden" onchange={onFileChange} />
 	<button type="button" onclick={() => fileInput.click()}>Choose image</button>
 	<button type="button" onclick={uploadImage} disabled={uploading}>
 		{uploading ? 'Uploading...' : 'Upload & Insert'}
 	</button>
-	<span>{fileLabel}</span>
+	<span class="break-all">{fileLabel}</span>
 </div>
 
 {#if uploadStatus}
@@ -153,7 +164,7 @@
 	</div>
 {/if}
 
-<div class="flex gap-3">
+<div class="flex flex-wrap items-center gap-3">
 	<button type="button" onclick={() => insertTag('b')}>b</button>
 	<button type="button" onclick={() => insertTag('i')}>i</button>
 	<button type="button" onclick={() => insertTag('a')}>a</button>
