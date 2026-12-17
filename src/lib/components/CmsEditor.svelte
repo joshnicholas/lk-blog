@@ -21,7 +21,12 @@
 	// checked at save time (see getPendingScribbles), not on its state at
 	// each individual upload - and not until the post is actually saved, so
 	// scribbles never outlive a post that didn't end up being saved.
-	let uploadedOriginals = $state([]);
+	// Deliberately NOT $state: nothing re-renders off this list, and Svelte
+	// 5's reactivity wraps pushed objects in a Proxy, which breaks the
+	// browser's internal Blob/File brand check inside FormData.append() -
+	// it then silently stringifies the file ("[object File]") instead of
+	// attaching it as a binary part.
+	let uploadedOriginals = [];
 
 	export function getPendingScribbles() {
 		return addToScribbles ? uploadedOriginals : [];
