@@ -1,4 +1,6 @@
 import { getAllPosts } from '$lib/posts.js';
+import { loadEntries } from '$lib/server/entries.js';
+import { withinRecentDays } from '$lib/group.js';
 
 // Reads src/posts from the filesystem via getAllPosts, which only works at
 // build time / in dev (see the comment in posts.js) — must be prerendered.
@@ -6,7 +8,9 @@ export const prerender = true;
 
 export async function GET() {
 	const baseUrl = 'https://joshnicholas.blog';
-	const posts = getAllPosts();
+	// Only list posts that are still showing on the homepage feed, using the
+	// same recency cutoff (RECENT_DAYS, in $lib/group.js) as +page.server.js.
+	const posts = withinRecentDays(getAllPosts(), loadEntries());
 
 	// Only include public pages in sitemap
 	// Admin pages (/post, /api) are excluded

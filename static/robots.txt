@@ -3,3 +3,6 @@ User-agent: *
 Disallow: /post
 Disallow: /api
 Disallow: /uploads
+Disallow: /cms
+
+Sitemap: https://joshnicholas.blog/sitemap.xml

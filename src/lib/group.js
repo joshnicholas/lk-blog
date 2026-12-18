@@ -38,6 +38,19 @@ export function recentDayGroups(entries, days = RECENT_DAYS) {
 	return groupByDate(entries).slice(0, days);
 }
 
+// Returns the subset of `entries` that falls within the most recent `days`
+// day-groups once grouped together with `others` - mirrors the homepage's
+// combined posts+links cutoff (see +page.server.js), so e.g. a post pushed
+// off the homepage by newer posts/links also drops out of the sitemap.
+export function withinRecentDays(entries, others = [], days = RECENT_DAYS) {
+	const visibleDates = new Set(
+		groupByDate([...entries, ...others])
+			.slice(0, days)
+			.map((group) => group.date)
+	);
+	return entries.filter((entry) => visibleDates.has(entry.created.slice(0, 10)));
+}
+
 export function dayLabel(date) {
 	const today = brisbaneDate(new Date());
 

@@ -3,6 +3,7 @@ import { getPostBySlug, writePostFileLocally, deletePostFileLocally } from '$lib
 import { getPostBySlugFromGitHub } from '$lib/server/postsRemote.js';
 import { commitFile, deleteFile } from '$lib/server/github.js';
 import { addScribblesFromFormData } from '$lib/server/scribbles.js';
+import { pingSearchEngines } from '$lib/server/seoPing.js';
 import {
 	generatePostTimestamp,
 	renderContent,
@@ -89,6 +90,8 @@ export const actions = {
 			return fail(500, { error: err.message || 'Failed to save post', header, content: rawContent, tags });
 		}
 
+		await pingSearchEngines(['/', `/${params.slug}`]);
+
 		throw redirect(303, '/cms');
 	},
 
@@ -103,6 +106,8 @@ export const actions = {
 			console.error('Delete post error:', err);
 			return fail(500, { error: err.message || 'Failed to delete post' });
 		}
+
+		await pingSearchEngines(['/', `/${params.slug}`]);
 
 		throw redirect(303, '/cms');
 	}

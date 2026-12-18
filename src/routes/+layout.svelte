@@ -36,9 +36,9 @@
 	})}</script>`}
 </svelte:head>
 
-<div class='p-5'>
+<div class='px-5 pb-5 pt-2'>
 
-	<div class="mx-auto max-w-[600px] w-full flex flex-col" style="min-height: calc(100vh - 2.5rem);">
+	<div class="mx-auto max-w-[600px] w-full flex flex-col" style="min-height: calc(100vh - 1.75rem);">
 
 		<div class="flex-1 pb-24">
 			{@render children()}

@@ -3,6 +3,7 @@
 	import { hostnameFor } from '$lib/hostname.js';
 	import { createSearcher, RESULTS_PER_PAGE } from '$lib/search.js';
 	import { dayLabel } from '$lib/group.js';
+	import { slide } from 'svelte/transition';
 
 	let { data } = $props();
 
@@ -10,9 +11,18 @@
 	let page = $state(0);
 	let selectedCategory = $state('all');
 
-	// The full combined archive (every post + every link) is only fetched
-	// from /search-data once someone actually searches, rather than being
-	// shipped with every page load.
+	// Tracks which search result rows have their comment expanded, keyed the
+	// same way the results list itself is keyed (url + created). A plain
+	// object so property assignment stays reactive under Svelte 5's $state.
+	let expandedComments = $state({});
+
+	function toggleComments(key) {
+		expandedComments[key] = !expandedComments[key];
+	}
+
+	// The full links archive is only fetched from /search-data once someone
+	// actually searches, rather than being shipped with every page load.
+	// Search covers links only, not blog posts.
 	let searchRecords = $state(null);
 	let searchRecordsLoading = $state(false);
 
@@ -34,12 +44,7 @@
 			? fuse
 					.search(query)
 					.map((result) => result.item)
-					.filter(
-						(record) =>
-							selectedCategory === 'all' ||
-							record.kind === 'post' ||
-							record.category === selectedCategory
-					)
+					.filter((record) => selectedCategory === 'all' || record.category === selectedCategory)
 			: null
 	);
 
@@ -48,13 +53,6 @@
 	const pageMatches = $derived(
 		allMatches ? allMatches.slice(page * RESULTS_PER_PAGE, (page + 1) * RESULTS_PER_PAGE) : null
 	);
-
-	// Posts and links are ranked together by Fuse, but shown in separate,
-	// clearly labelled groups rather than interleaved — a post and a link
-	// render very differently (full article vs. one bullet line), and mixing
-	// them run-on made it hard to tell at a glance which was which.
-	const pagePosts = $derived(pageMatches ? pageMatches.filter((r) => r.kind === 'post') : []);
-	const pageLinks = $derived(pageMatches ? pageMatches.filter((r) => r.kind === 'link') : []);
 
 	// selectedCategory only filters link entries — blog posts have no
 	// category, so they stay visible under every filter.
@@ -129,7 +127,7 @@
 			type="search"
 			bind:value={query}
 			oninput={onQueryInput}
-			placeholder="Search posts and links…"
+			placeholder="Search links…"
 		/>
 		{#if query}
 			<button type="button" class="search-clear" aria-label="Clear search" onclick={clearQuery}
@@ -169,35 +167,35 @@
 {/snippet}
 
 {#snippet searchResult(record)}
-	{#if record.kind === 'post'}
-		<Post post={{ content: record.content, created: record.created }} />
-	{:else}
-		<div class="entry-row">
+	{@const key = record.url + record.created}
+	<div class="entry-row">
+		{#if record.comments}
+			<button
+				type="button"
+				class="entry-text entry-text-toggle"
+				aria-expanded={!!expandedComments[key]}
+				onclick={() => toggleComments(key)}>{record.title}</button
+			>
+		{:else}
 			<span class="entry-text">{record.title}</span>
-			<span class="dash">{' - '}</span><a
-				class="entry-outlet"
-				href={record.url}
-				target="_blank"
-				rel="noopener noreferrer">{record.outlet}</a
-			><span class="entry-date">{' · '}{formatDate(record.created)}</span>
-		</div>
-	{/if}
+		{/if}
+		<span class="dash">{' - '}</span><a
+			class="entry-outlet"
+			href={record.url}
+			target="_blank"
+			rel="noopener noreferrer">{record.outlet}</a
+		><span class="entry-date">{' · '}{formatDate(record.created)}</span>
+		{#if record.comments && expandedComments[key]}
+			<p class="entry-comments" transition:slide={{ duration: 200 }}>&ldquo;{record.comments}&rdquo;</p>
+		{/if}
+	</div>
 {/snippet}
 
 {#if isSearching}
 	{#if pageMatches}
-		{#if pageLinks.length}
-			<h2 class="result-heading">Links</h2>
+		{#if pageMatches.length}
 			<div class="entries">
-				{#each pageLinks as record (record.url + record.created)}
-					{@render searchResult(record)}
-				{/each}
-			</div>
-		{/if}
-		{#if pagePosts.length}
-			<h2 class="result-heading">Posts</h2>
-			<div class="entries">
-				{#each pagePosts as record (record.slug)}
+				{#each pageMatches as record (record.url + record.created)}
 					{@render searchResult(record)}
 				{/each}
 			</div>
@@ -236,7 +234,6 @@
 <style>
 	.controls {
 		margin-bottom: 1.5rem;
-		padding-top: 0.75em;
 	}
 
 	.search-wrapper {
@@ -247,10 +244,15 @@
 		display: block;
 		width: 100%;
 		box-sizing: border-box;
-		padding: 0.6rem 1.6rem 0.6rem 0.4rem;
+		/* Roughly matches #sortRow in the joshnicholas.com codebase
+		   (radio.svelte): padding-top: 0.5rem, font-size: var(--bar-font-size).
+		   A little padding-bottom added on top of that, since this row (unlike
+		   that one) has its own border-bottom sitting right under the text. */
+		padding: 0rem 1.6rem 0.45rem 0.4rem;
+		font-size: var(--bar-font-size);
 		margin-bottom: 0.75rem;
 		border: none;
-		border-bottom: 2px solid var(--fg);
+		border-bottom: 2px solid color-mix(in srgb, var(--fg) 70%, transparent);
 		border-radius: 0;
 		color: var(--fg);
 		background: transparent;
@@ -330,14 +332,6 @@
 		opacity: 0.6;
 	}
 
-	.result-heading {
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		font-size: 0.8rem;
-		padding-bottom: 0.4rem;
-		border-bottom: 1px solid var(--fg);
-	}
-
 	.search-status {
 		margin-top: 2rem;
 		text-align: center;
@@ -389,6 +383,25 @@
 
 	.entry-text {
 		color: var(--fg);
+	}
+
+	.entry-text-toggle {
+		background: none;
+		border: none;
+		margin: 0;
+		padding: 0;
+		font: inherit;
+		color: var(--fg);
+		cursor: pointer;
+		text-align: left;
+	}
+
+	.entry-comments {
+		margin: 0.4rem 0 0;
+		padding-right: 0.5rem;
+		font-size: 0.85rem;
+		opacity: 0.8;
+		overflow: hidden;
 	}
 
 	.entry-outlet {

@@ -2,6 +2,7 @@ import { fail, redirect } from '@sveltejs/kit';
 import { writePostFileLocally } from '$lib/posts.js';
 import { commitFile } from '$lib/server/github.js';
 import { addScribblesFromFormData } from '$lib/server/scribbles.js';
+import { pingSearchEngines } from '$lib/server/seoPing.js';
 import {
 	generatePostTimestamp,
 	renderContent,
@@ -59,6 +60,8 @@ export const actions = {
 			console.error('Save post error:', error);
 			return fail(500, { error: error.message || 'Failed to save post', header, content: rawContent, tags, date });
 		}
+
+		await pingSearchEngines(['/', `/${id}`]);
 
 		throw redirect(303, '/cms');
 	}
