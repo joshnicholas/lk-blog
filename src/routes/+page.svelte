@@ -1,5 +1,6 @@
 <script>
 	import Post from '$lib/components/Post.svelte';
+	import TopBar from '$lib/components/TopBar.svelte';
 	import { hostnameFor } from '$lib/hostname.js';
 	import { createSearcher, RESULTS_PER_PAGE } from '$lib/search.js';
 	import { dayLabel } from '$lib/group.js';
@@ -69,24 +70,24 @@
 					.filter((group) => group.entries.length > 0)
 	);
 
-	function onQueryInput() {
+	// TopBar's search box and category pills are both two-way bound (no
+	// per-keystroke/per-change callback), so the side effects that used to
+	// live in oninput/onchange handlers run as reactions to the bound state
+	// instead.
+	$effect(() => {
+		query;
 		page = 0;
 		if (query.trim()) {
 			ensureSearchData();
 		} else {
 			selectedCategory = 'all';
 		}
-	}
+	});
 
-	function onCategoryChange() {
+	$effect(() => {
+		selectedCategory;
 		page = 0;
-	}
-
-	function clearQuery() {
-		query = '';
-		page = 0;
-		selectedCategory = 'all';
-	}
+	});
 
 	function formatDate(created) {
 		const [year, month, day] = created.slice(0, 10).split('-');
@@ -120,32 +121,14 @@
 	);
 </script>
 
-<div class="controls">
-	<div class="search-wrapper">
-		<input
-			class="search"
-			type="search"
-			bind:value={query}
-			oninput={onQueryInput}
-			placeholder="Search links…"
-		/>
-		{#if query}
-			<button type="button" class="search-clear" aria-label="Clear search" onclick={clearQuery}
-				>&times;</button
-			>
-		{/if}
-	</div>
-	{#if isSearching}
-		<div class="select-wrapper">
-			<select bind:value={selectedCategory} onchange={onCategoryChange}>
-				<option value="all">all</option>
-				{#each data.usedCategories as category (category)}
-					<option value={category}>{category}</option>
-				{/each}
-			</select>
-		</div>
-	{/if}
-</div>
+<TopBar
+	search
+	bind:searchValue={query}
+	searchPlaceholder="Search links…"
+	options={isSearching ? ['all', ...data.usedCategories] : null}
+	bind:value={selectedCategory}
+	opacity={0.8}
+/>
 
 {#snippet linkItem(entry, showDate = false)}
 	<div class="entry-row">
@@ -232,99 +215,6 @@
 {/if}
 
 <style>
-	.controls {
-		margin-bottom: 1.5rem;
-	}
-
-	.search-wrapper {
-		position: relative;
-	}
-
-	.search {
-		display: block;
-		width: 100%;
-		box-sizing: border-box;
-		/* Roughly matches #sortRow in the joshnicholas.com codebase
-		   (radio.svelte): padding-top: 0.5rem, font-size: var(--bar-font-size).
-		   A little padding-bottom added on top of that, since this row (unlike
-		   that one) has its own border-bottom sitting right under the text. */
-		padding: 0rem 1.6rem 0.45rem 0.4rem;
-		font-size: var(--bar-font-size);
-		margin-bottom: 0.75rem;
-		border: none;
-		border-bottom: 2px solid color-mix(in srgb, var(--fg) 70%, transparent);
-		border-radius: 0;
-		color: var(--fg);
-		background: transparent;
-		opacity: 1;
-		-webkit-appearance: textfield;
-		appearance: textfield;
-	}
-
-	.search::placeholder {
-		color: var(--fg);
-		opacity: 0.7;
-	}
-
-	.search::-webkit-search-decoration,
-	.search::-webkit-search-cancel-button,
-	.search::-webkit-search-results-button,
-	.search::-webkit-search-results-decoration {
-		-webkit-appearance: none;
-	}
-
-	.search-clear {
-		position: absolute;
-		top: 50%;
-		right: 0.3rem;
-		transform: translateY(-50%);
-		background: none;
-		border: none;
-		padding: 0.2rem;
-		margin: 0;
-		color: var(--fg);
-		font-size: 1.1rem;
-		line-height: 1;
-		cursor: pointer;
-	}
-
-	.select-wrapper {
-		position: relative;
-		display: block;
-		width: fit-content;
-		margin: 0 auto;
-	}
-
-	.controls select {
-		display: block;
-		box-sizing: border-box;
-		width: auto;
-		margin: 0;
-		padding: 0.4rem 1.8rem 0.4rem 0.6rem;
-		border-width: 2px;
-	}
-
-	@media (min-width: 600px) {
-		.controls {
-			display: flex;
-			align-items: center;
-			gap: 0.75rem;
-		}
-
-		.search-wrapper {
-			flex: 1;
-		}
-
-		.search {
-			margin-bottom: 0;
-		}
-
-		.select-wrapper {
-			margin: 0;
-			flex: 0 0 auto;
-		}
-	}
-
 	h2 {
 		margin: 2rem auto 0.75rem;
 		text-align: center;

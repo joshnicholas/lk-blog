@@ -1,0 +1,231 @@
+<script>
+	// Shared sticky control bar — same file as joshnicholas.com's
+	// src/lib/components/TopBar.svelte, just with this site's own colour
+	// variables and top-inset as defaults. Used blank (just the rule), with
+	// radio pills, or with radio pills + a search box. Whatever combination
+	// is passed in, the bar always renders at the same height and the rule
+	// always lands at the same distance from the top of the page, because
+	// the row below reserves a fixed min-height and every control inside it
+	// shares one explicit line-height/padding-top instead of relying on
+	// each element's own (inconsistent) default line box.
+	let {
+		options = null,
+		value = $bindable(''),
+		search = false,
+		searchValue = $bindable(''),
+		searchPlaceholder = 'Search…',
+		// Text shown before the pills/search, e.g. "Sort/filter:".
+		label = null,
+		accent = 'var(--accent-color)',
+		background = 'var(--bg)',
+		// How much of the ancestor layout's top margin/padding to cancel so
+		// the bar sits flush against the true top of the page instead of
+		// leaving a gap above it. This site's layout wrapper is `pt-2`
+		// (0.5rem); pass a different value if a layout's top inset differs.
+		cancelTop = '0.5rem',
+		// Opacity of the pills/search row (not the rule itself, which always
+		// stays crisp). This site's search box has historically sat at less
+		// than full opacity — pass a lower value here to keep that look.
+		opacity = 1,
+		// Set false to drop the bottom rule while keeping the bar's height
+		// (and so the content below it) exactly where it'd otherwise be.
+		rule = true
+	} = $props();
+</script>
+
+<div
+	class="bar"
+	class:no-rule={!rule}
+	style="--bar-accent:{accent}; --bar-bg:{background}; --bar-cancel-top:{cancelTop}; --bar-opacity:{opacity};"
+>
+	<div class="row">
+		{#if label}
+			<span class="label">{label}</span>
+		{/if}
+
+		{#if options}
+			<div class="pills" role="radiogroup">
+				{#each options as option}
+					<label class="pill">
+						<input class="sr-only" type="radio" bind:group={value} value={option} />
+						<span class="bullet"></span>
+						<span>{option}</span>
+					</label>
+				{/each}
+			</div>
+		{/if}
+
+		{#if search}
+			<div class="search-wrap">
+				<input
+					class="search-input"
+					type="text"
+					bind:value={searchValue}
+					placeholder={searchPlaceholder}
+				/>
+				{#if searchValue}
+					<button
+						type="button"
+						class="clear"
+						aria-label="Clear search"
+						onclick={() => (searchValue = '')}
+					>
+						&times;
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</div>
+</div>
+
+<style>
+	.bar {
+		position: sticky;
+		top: 0;
+		z-index: 30;
+		margin-top: calc(-1 * var(--bar-cancel-top));
+		background: var(--bar-bg);
+		border-bottom: 2px solid var(--bar-accent);
+		padding-bottom: 0.5rem;
+		font-size: var(--bar-font-size, 0.9rem);
+	}
+
+	.bar.no-rule {
+		border-bottom: none;
+	}
+
+	.label {
+		padding-top: 0.5rem;
+		line-height: 1.5;
+		font-weight: 400;
+		color: var(--bar-accent);
+		opacity: 0.8;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		/* On mobile this is the vertical gap between wrapped rows (e.g.
+		   pills above search) — half the desktop horizontal gap between
+		   pills and search, set back below at the md breakpoint. */
+		gap: 0.75rem;
+		opacity: var(--bar-opacity, 1);
+		/* 0.5rem padding-top + a 1.5 line-height at this bar's font-size —
+		   the same box every pill/input below resolves to — so a bar with
+		   no controls at all (the blank variant) still reserves this much
+		   height and the rule ends up in the same place. */
+		min-height: calc(0.5rem + var(--bar-font-size, 0.9rem) * 1.5);
+	}
+
+	.pills {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 2.5rem;
+		/* Grows to fill whatever room is left on the row (next to the label,
+		   if there is one) rather than claiming the full row width itself —
+		   otherwise a label sharing the row would get pushed onto its own
+		   line, forcing an extra wrap that has nothing to do with the search
+		   box stacking on mobile. */
+		flex: 1 1 auto;
+		min-width: 0;
+		justify-content: flex-start;
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		padding-top: 0.5rem;
+		line-height: 1.5;
+		font-weight: 600;
+		color: var(--bar-accent);
+		cursor: pointer;
+		user-select: none;
+	}
+
+	.bullet {
+		position: relative;
+		flex: none;
+		width: 1em;
+		height: 1em;
+		border: 1px solid var(--bar-accent);
+		border-radius: 50%;
+		box-sizing: border-box;
+	}
+
+	.bullet::after {
+		content: '';
+		position: absolute;
+		inset: 20%;
+		border-radius: 50%;
+		background: var(--bar-accent);
+		transform: scale(0);
+		transition: transform 0.15s ease-out;
+	}
+
+	.pill input:checked ~ .bullet::after {
+		transform: scale(1);
+	}
+
+	.search-wrap {
+		position: relative;
+		flex: 1 1 200px;
+		min-width: 200px;
+	}
+
+	.search-input {
+		box-sizing: border-box;
+		width: 100%;
+		padding: 0.5rem 1.75rem 0 0;
+		font-size: inherit;
+		line-height: 1.5;
+		border: none;
+		background: transparent;
+		color: inherit;
+		outline: none;
+	}
+
+	.search-input::placeholder {
+		color: inherit;
+		opacity: 0.7;
+	}
+
+	.clear {
+		position: absolute;
+		top: 50%;
+		right: 0.25rem;
+		transform: translateY(-50%);
+		border: none;
+		background: none;
+		padding: 0.2rem;
+		color: inherit;
+		opacity: 0.7;
+		cursor: pointer;
+	}
+
+	.clear:hover {
+		opacity: 1;
+	}
+
+	.sr-only {
+		position: absolute;
+		clip: rect(1px, 1px, 1px, 1px);
+		padding: 0;
+		border: 0;
+		height: 1px;
+		width: 1px;
+		overflow: hidden;
+	}
+
+	@media (min-width: 768px) {
+		.row {
+			gap: 1.5rem;
+		}
+
+		.pills {
+			flex: 0 1 auto;
+		}
+	}
+</style>
