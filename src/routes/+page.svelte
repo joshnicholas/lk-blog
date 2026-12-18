@@ -125,7 +125,7 @@
 	search
 	bind:searchValue={query}
 	searchPlaceholder="Search links…"
-	options={isSearching ? ['all', ...data.usedCategories] : null}
+	dropdownOptions={isSearching ? ['all', ...data.usedCategories] : null}
 	bind:value={selectedCategory}
 	opacity={0.8}
 />
@@ -177,7 +177,7 @@
 {#if isSearching}
 	{#if pageMatches}
 		{#if pageMatches.length}
-			<div class="entries">
+			<div class="entries search-results">
 				{#each pageMatches as record (record.url + record.created)}
 					{@render searchResult(record)}
 				{/each}
@@ -231,6 +231,10 @@
 	.entries {
 		margin: 0 auto;
 		text-align: left;
+	}
+
+	.search-results {
+		margin-top: 2rem;
 	}
 
 	/* Echoes the nav bar's horizontal rule (border-top: 2px solid
