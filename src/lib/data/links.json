@@ -1049,5 +1049,18 @@
     ],
     "category": "tool",
     "created": "2026-12-17T11:08:14.283+10:00"
+  },
+  {
+    "url": "https://checkplease.neocities.org/sift-toolbox/",
+    "text": "Deep Background for Claude and ChatGPT",
+    "outlet": "Check Please",
+    "comments": "Others have called this a fact-checking prompt; I see it as a \"contextualization prompt.\" The model searches for conflicting sources, categorizes evidence through a Toulmin framework, and produces structured reports with verified facts, corrections, and source assessments.\n\nA crucial feature is the second pass triggered by typing \"another round\". This multi-pass method that \"fact-checks the fact-check\" pushes on the weakest points of the initial argument, surfacing errors and blind spots. The full sequence of prompt, \"another round\", and \"context report\" outperforms most purpose built LLM research agents I've tried for many tasks, providing rich context that goes beyond answers.",
+    "tags": [
+      "ai",
+      "prompt",
+      "fact checking"
+    ],
+    "category": "article",
+    "created": "2026-12-18T10:12:21.643+10:00"
   }
 ]
