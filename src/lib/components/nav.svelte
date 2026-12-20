@@ -1,14 +1,21 @@
 <script>
     export let upDown = 'down'
+    // A literal colour, not `var(--bg)` — the 'down' case is a `position:
+    // fixed` bar that paints before app.css's bundled stylesheet is
+    // guaranteed to have loaded, so a custom-property reference here used to
+    // briefly resolve to nothing and show the page's default background
+    // through. Callers should pass the actual colour (see $lib/theme.js).
+    export let background = '#4e6d4f'
 
     // No margin-top on the 'down' (sticky bottom bar) case: the bar sits in
     // a fixed, solid-background wrapper now, and that margin used to leave
     // a gap above the border line where the page background showed through
     // instead of the bar. The border line should be the top edge of the bar.
     let csso = upDown.toLowerCase() == 'down' ? 'border-top: 2px solid;padding-top:0.5rem;' : 'border-bottom: 2px solid;margin-bottom:1.25rem;padding-bottom:0.5rem;'
+    let wrapStyle = upDown.toLowerCase() == 'down' ? `background:${background};` : ''
 </script>
 
-<div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'}>
+<div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'} style={wrapStyle}>
 <div id='navblock' class='navblock' style={csso}>
     <ul id='navynav' class='navlinks'>
         <li>
@@ -66,7 +73,6 @@
         right: 0;
         bottom: 0;
         z-index: 30;
-        background: var(--bg);
         padding-bottom: 0.5rem;
     }
 

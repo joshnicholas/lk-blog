@@ -1,6 +1,7 @@
 <script>
 	import '../app.css';
 	import Nav from '$lib/components/nav.svelte';
+	import { bg } from '$lib/theme.js';
 	import { page } from '$app/state';
 
 	let { children } = $props();
@@ -44,7 +45,7 @@
 			{@render children()}
 		</div>
 
-		<Nav />
+		<Nav background={bg} />
 	</div>
 	
 

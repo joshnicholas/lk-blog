@@ -1,6 +1,7 @@
 <script>
 	import Post from '$lib/components/Post.svelte';
 	import TopBar from '$lib/components/TopBar.svelte';
+	import { bg } from '$lib/theme.js';
 	import { hostnameFor } from '$lib/hostname.js';
 	import { createSearcher, RESULTS_PER_PAGE } from '$lib/search.js';
 	import { dayLabel } from '$lib/group.js';
@@ -128,6 +129,7 @@
 	dropdownOptions={isSearching ? ['all', ...data.usedCategories] : null}
 	bind:value={selectedCategory}
 	opacity={0.8}
+	background={bg}
 />
 
 {#snippet linkItem(entry, showDate = false)}
