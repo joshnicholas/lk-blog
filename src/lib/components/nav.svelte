@@ -11,8 +11,15 @@
     // a fixed, solid-background wrapper now, and that margin used to leave
     // a gap above the border line where the page background showed through
     // instead of the bar. The border line should be the top edge of the bar.
-    let csso = upDown.toLowerCase() == 'down' ? 'border-top: 2px solid;padding-top:0.5rem;' : 'border-bottom: 2px solid;margin-bottom:1.25rem;padding-bottom:0.5rem;'
-    let wrapStyle = upDown.toLowerCase() == 'down' ? `background:${background};` : ''
+    //
+    // Both reactive (`$:`), not plain `let` — this component lives in the
+    // root layout and is only ever created once per full page load, then
+    // reused across every client-side navigation. A plain `let` would freeze
+    // these at whatever `background`/`upDown` was passed in on that first
+    // mount, so the bar would keep showing the first page's colour until a
+    // hard refresh re-created it.
+    $: csso = upDown.toLowerCase() == 'down' ? 'border-top: 2px solid;padding-top:0.5rem;' : 'border-bottom: 2px solid;margin-bottom:1.25rem;padding-bottom:0.5rem;'
+    $: wrapStyle = upDown.toLowerCase() == 'down' ? `background:${background};` : ''
 </script>
 
 <div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'} style={wrapStyle}>
