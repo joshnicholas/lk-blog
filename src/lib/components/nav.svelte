@@ -1,4 +1,6 @@
 <script>
+    import { onMount } from 'svelte'
+
     export let upDown = 'down'
     // A literal colour, not `var(--bg)` — the 'down' case is a `position:
     // fixed` bar that paints before app.css's bundled stylesheet is
@@ -31,9 +33,30 @@
     // box shifted down, not a continuous fill — it left an uncovered gap
     // right at the edge where the flash actually happens.)
     $: wrapStyle = upDown.toLowerCase() == 'down' ? `background:${background};` : ''
+
+    // Belt-and-braces alongside the `::after` bleed above: the bleed only
+    // helps if the browser repaints this bar into its new bounds the
+    // instant the toolbar-collapse resize happens. If that repaint itself
+    // lags a frame (the actual mechanism some reports of this flash come
+    // down to), force one by nudging a layer-promoting style property on
+    // every `visualViewport` resize — reading `offsetHeight` in between
+    // forces the browser to apply it synchronously rather than batching it
+    // past the frame we're trying to catch.
+    let navEl
+    onMount(() => {
+        if (!window.visualViewport) return
+        const repaint = () => {
+            if (!navEl) return
+            navEl.style.transform = 'translateZ(0)'
+            void navEl.offsetHeight
+            navEl.style.transform = ''
+        }
+        window.visualViewport.addEventListener('resize', repaint)
+        return () => window.visualViewport.removeEventListener('resize', repaint)
+    })
 </script>
 
-<div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'} style={wrapStyle}>
+<div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'} style={wrapStyle} bind:this={navEl}>
 <div id='navblock' class='navblock' style={csso}>
     <ul id='navynav' class='navlinks'>
         <li>
@@ -95,17 +118,27 @@
     }
 
     /* See the `wrapStyle` comment above — bleeds this bar's own background
-       colour below its real bottom edge, contiguously, to pre-cover the
-       strip iOS Safari's toolbar-collapse resize briefly reveals.
-       `background: inherit` forces inheritance of a property
-       (`background`) that isn't inherited by default, picking up
-       `.nav-wrap`'s inline colour. */
+       colour below the viewport's bottom edge, to pre-cover the strip iOS
+       Safari's toolbar-collapse resize briefly reveals. `background:
+       inherit` forces inheritance of a property (`background`) that isn't
+       inherited by default, picking up `.nav-wrap`'s inline colour.
+       `position: fixed` (anchored to the viewport, via `bottom` instead of
+       `top: 100%`) rather than `absolute` — the site repo's equivalent nav
+       uses `position: sticky` rather than `fixed`, and there an
+       absolutely-positioned descendant still counted toward its scrolling
+       ancestor's scrollable overflow even though it didn't affect
+       normal-flow sizing, adding 200px of extra scroll room on short pages
+       and letting the sticky nav scroll away from the bottom once the page
+       scrolled into that invisible overflow. `fixed` is excluded from that
+       calculation entirely, so it can't do that — kept the same here too,
+       since this bar is `position: fixed` already, for consistency and to
+       not rely on that distinction holding. */
     .nav-wrap.sticky::after {
         content: '';
-        position: absolute;
+        position: fixed;
         left: 0;
         right: 0;
-        top: 100%;
+        bottom: -200px;
         height: 200px;
         background: inherit;
         pointer-events: none;
