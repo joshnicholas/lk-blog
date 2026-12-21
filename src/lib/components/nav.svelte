@@ -19,7 +19,14 @@
     // mount, so the bar would keep showing the first page's colour until a
     // hard refresh re-created it.
     $: csso = upDown.toLowerCase() == 'down' ? 'border-top: 2px solid;padding-top:0.5rem;' : 'border-bottom: 2px solid;margin-bottom:1.25rem;padding-bottom:0.5rem;'
-    $: wrapStyle = upDown.toLowerCase() == 'down' ? `background:${background};` : ''
+    // iOS Safari's address/toolbar chrome collapses after the page first
+    // paints, which grows the visual viewport — during that resize a strip
+    // below this bar's actual box can briefly show the page's own background
+    // instead of the bar before `fixed` positioning catches up, reading as a
+    // flash of the page "underneath" the nav. A solid, unblurred box-shadow
+    // doesn't affect layout/box size, so it paints this bar's colour well
+    // past its real bottom edge to cover that strip too.
+    $: wrapStyle = upDown.toLowerCase() == 'down' ? `background:${background}; box-shadow:0 200px 0 0 ${background};` : ''
 </script>
 
 <div class='nav-wrap' class:sticky={upDown.toLowerCase() == 'down'} style={wrapStyle}>
