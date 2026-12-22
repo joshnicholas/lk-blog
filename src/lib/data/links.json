@@ -1087,5 +1087,21 @@
     ],
     "category": "video",
     "created": "2026-12-21T19:12:10.240+10:00"
+  },
+  {
+    "url": "https://www.tallyroom.com.au/69418",
+    "text": "What would the Victorian election look like under proportional representation?",
+    "outlet": "The Tallyroom",
+    "comments": "I’ve then taken the Assembly primary votes per party from the 2022 and 2026 elections, applied them to the multi-member seats, and where a seat wasn’t filled by a full quota, I made a judgement about who would have likely been elected, based on preference flow patterns.",
+    "tags": [
+      "multi member electorates",
+      "electoral systems",
+      "tallyroom",
+      "vic election",
+      "2026 election",
+      "proportional representation"
+    ],
+    "category": "article",
+    "created": "2026-12-23T08:27:24.170+10:00"
   }
 ]
