@@ -1129,5 +1129,23 @@
     ],
     "category": "article",
     "created": "2026-12-23T10:15:37.106+10:00"
+  },
+  {
+    "url": "https://pola.rs/posts/announcing-geopolars/",
+    "text": "Announcing GeoPolars",
+    "outlet": "Polars",
+    "comments": "GeoPolars adds geospatial support to Polars, built on the Polars plugin system. Geometries are stored as GeoArrow, carry their CRS in their type, and come with around 80 expressions, so they run on the same multithreaded, streaming and distributed engine as the rest of your data.",
+    "tags": [
+      "polars",
+      "geopolars",
+      "gis",
+      "python",
+      "framework",
+      "tool",
+      "plugin",
+      "geoarrow"
+    ],
+    "category": "tool",
+    "created": "2026-12-23T10:16:57.874+10:00"
   }
 ]
