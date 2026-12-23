@@ -1115,5 +1115,19 @@
     ],
     "category": "article",
     "created": "2026-12-23T10:09:17.329+10:00"
+  },
+  {
+    "url": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data/",
+    "text": "A framework for anonymizing unstructured data",
+    "outlet": "Meta",
+    "comments": "Anonymization of unstructured data is a hard problem for the industry to solve.\nAt Meta, we’ve developed a set of data transformation techniques that reduce identifiability rates of unstructured text so that the possibility of re-identification, whether by an external intruder or through internal attempts to reverse the process, is very low.\nThis blog post outlines our motivation for building these techniques, how they work, and how we intend to continuously improve them.",
+    "tags": [
+      "anonymisation",
+      "data modelling",
+      "data transformation",
+      "unstructured data"
+    ],
+    "category": "article",
+    "created": "2026-12-23T10:15:37.106+10:00"
   }
 ]
