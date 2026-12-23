@@ -1103,5 +1103,17 @@
     ],
     "category": "article",
     "created": "2026-12-23T08:27:24.170+10:00"
+  },
+  {
+    "url": "https://pablomurad.com/hidden-layers/",
+    "text": "Hidden layers: the data riding inside ordinary files",
+    "outlet": "Pablo Murad",
+    "comments": "PNG chunks, PICO-8 cartridges, EXIF, ID3 tags, PDF attachments, ZIP comments, SVG metadata and DNS TXT records: everyday files carry a second layer most programs never show. A tour with real examples to run, and ideas for what to build on top.",
+    "tags": [
+      "metadata",
+      "layers"
+    ],
+    "category": "article",
+    "created": "2026-12-23T10:09:17.329+10:00"
   }
 ]
