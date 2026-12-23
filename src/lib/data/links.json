@@ -1147,5 +1147,19 @@
     ],
     "category": "tool",
     "created": "2026-12-23T10:16:57.874+10:00"
+  },
+  {
+    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "text": "LLM UI smells & how to avoid them",
+    "outlet": "Github",
+    "comments": "The exact same sickness has infected AI-generated software. LLMs constantly inject the digital equivalent of unmotivated camera moves: scroll parallax for the sake of parallax, ambient glowing purple orbs, glassmorphism blur filters, and gratuitous metadata eyebrows.\n\nThis guide outlines why models generate UI slop, catalogues the loudest smells, and provides practical rules for building restrained, human-grade interfaces.",
+    "tags": [
+      "ai",
+      "design",
+      "interfaces",
+      "slop"
+    ],
+    "category": "article",
+    "created": "2026-12-23T10:30:58.386+10:00"
   }
 ]
