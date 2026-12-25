@@ -1161,5 +1161,17 @@
     ],
     "category": "article",
     "created": "2026-12-23T10:30:58.386+10:00"
+  },
+  {
+    "url": "https://friendly.github.io/blog/posts/2026-12-physical-models/",
+    "text": "Springs, Strings and Gas: Physical models for statistical ideas",
+    "outlet": "Michael Friendly",
+    "comments": "\"Here is the idea at its simplest. To find the mean of some numbers, mark them on a rod, attach each one by a spring to a sliding ring, and let go. The ring comes to rest where the springs’ pulls balance, and that is the mean. Replace the ring with a pivoting bar, and the bar settles on the least squares regression line. No need to solve the normal equations. The springs do the work.\"",
+    "category": "article",
+    "tags": [
+      "statistics",
+      "models"
+    ],
+    "created": "2026-12-25T20:59:21.916+10:00"
   }
 ]

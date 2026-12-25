@@ -22,6 +22,12 @@
 	let content = $state(form?.content ?? '');
 	let tags = $state(form?.tags ?? '');
 	let date = $state(form?.date ?? melbourneToday());
+	let addLink = $state(form?.addLink ?? false);
+	let linkUrl = $state(form?.linkUrl ?? '');
+	let linkCategory = $state(form?.linkCategory ?? '');
+	let linkText = $state(form?.linkText ?? '');
+	let linkOutlet = $state(form?.linkOutlet ?? '');
+	let linkComments = $state(form?.linkComments ?? '');
 	let submitting = $state(false);
 	let editor;
 </script>
@@ -61,7 +67,20 @@
 			};
 		}}
 	>
-		<CmsEditor bind:this={editor} bind:header bind:content bind:tags bind:date />
+		<CmsEditor
+			bind:this={editor}
+			bind:header
+			bind:content
+			bind:tags
+			bind:date
+			allowLink={true}
+			bind:addLink
+			bind:linkUrl
+			bind:linkCategory
+			bind:linkText
+			bind:linkOutlet
+			bind:linkComments
+		/>
 		<button type="submit" disabled={submitting}>{submitting ? 'Saving...' : 'Add Post'}</button>
 	</form>
 </div>

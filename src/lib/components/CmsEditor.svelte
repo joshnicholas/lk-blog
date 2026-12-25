@@ -1,11 +1,21 @@
 <script>
 	import { tick } from 'svelte';
+	import { CATEGORIES } from '$lib/categories.js';
 
 	let {
 		header = $bindable(''),
 		content = $bindable(''),
 		tags = $bindable(''),
-		date = $bindable('')
+		date = $bindable(''),
+		// Only the "new post" page passes this — the "Link" checkbox is a
+		// new-post-only feature, not something the edit page asked for.
+		allowLink = false,
+		addLink = $bindable(false),
+		linkUrl = $bindable(''),
+		linkCategory = $bindable(''),
+		linkText = $bindable(''),
+		linkOutlet = $bindable(''),
+		linkComments = $bindable('')
 	} = $props();
 
 	let textareaEl;
@@ -202,6 +212,12 @@
 		<input type="checkbox" bind:checked={addToScribbles} />
 		Scrib
 	</label>
+	{#if allowLink}
+		<label class="flex items-center gap-1">
+			<input type="checkbox" name="addLink" bind:checked={addLink} />
+			Link
+		</label>
+	{/if}
 	<input bind:this={fileInput} type="file" accept="image/*" class="hidden" onchange={onFileChange} />
 	<button type="button" onclick={() => fileInput.click()}>Choose image</button>
 	<button type="button" onclick={uploadImage} disabled={uploading}>
@@ -209,6 +225,21 @@
 	</button>
 	<span class="break-all">{fileLabel}</span>
 </div>
+
+{#if allowLink && addLink}
+	<div class="flex flex-wrap items-center gap-3">
+		<input name="linkUrl" type="url" placeholder="Link URL" required bind:value={linkUrl} />
+		<select name="linkCategory" required bind:value={linkCategory}>
+			<option value="" disabled>Choose a category…</option>
+			{#each CATEGORIES as categoryOption (categoryOption)}
+				<option value={categoryOption}>{categoryOption}</option>
+			{/each}
+		</select>
+		<input name="linkOutlet" type="text" placeholder="Outlet (optional)" bind:value={linkOutlet} />
+	</div>
+	<input name="linkText" type="text" placeholder="Link text (optional)" bind:value={linkText} />
+	<textarea name="linkComments" placeholder="Link comments (optional)" bind:value={linkComments}></textarea>
+{/if}
 
 {#if uploadStatus}
 	<div class="p-2" class:bg-red-200={!uploadStatusOk} class:bg-green-200={uploadStatusOk}>
