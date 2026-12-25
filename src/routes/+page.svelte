@@ -115,10 +115,28 @@
 	// Flattened across day boundaries (rather than nested group → run) so the
 	// separator between runs can be applied uniformly, including between a
 	// post run and a links run on the same day, not just between days.
-	const visibleRuns = $derived(
+	const flatRuns = $derived(
 		visibleGroups.flatMap((group) =>
 			splitIntoRuns(group.entries).map((run) => ({ date: group.date, kind: run.kind, entries: run.entries }))
 		)
+	);
+
+	// Link runs no longer head themselves with a date (they all say
+	// "Linklog"), so two adjacent link runs from different days would
+	// otherwise render as two near-identical blocks back to back. Collapsing
+	// them into one keeps a single "Linklog" heading per consecutive stretch
+	// of links, however many days it spans — post runs are untouched, and
+	// still get their own per-day heading.
+	const visibleRuns = $derived(
+		flatRuns.reduce((merged, run) => {
+			const last = merged[merged.length - 1];
+			if (last && last.kind === 'link' && run.kind === 'link') {
+				last.entries.push(...run.entries);
+			} else {
+				merged.push({ date: run.date, kind: run.kind, entries: [...run.entries] });
+			}
+			return merged;
+		}, [])
 	);
 </script>
 
@@ -202,7 +220,7 @@
 {:else}
 	{#each visibleRuns as run, runIndex (run.kind + runIndex)}
 		<div class="run-block">
-			<h2>{dayLabel(run.date)}</h2>
+			<h2>{run.kind === 'link' ? 'Linklog' : dayLabel(run.date)}</h2>
 			<div class="entries">
 				{#each run.entries as item (item.kind === 'post' ? item.post.slug : item.link.url + item.created)}
 					{#if item.kind === 'post'}
