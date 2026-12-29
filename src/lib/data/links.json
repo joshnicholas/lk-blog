@@ -1228,5 +1228,19 @@
       "wiki"
     ],
     "created": "2026-12-29T10:22:35.418+10:00"
+  },
+  {
+    "url": "https://en.wikipedia.org/wiki/The_Sydney_Camera_Circle",
+    "text": "The Sydney Camera Circle",
+    "outlet": "Wikipedia",
+    "comments": "The Sydney Camera Circle was a Pictorialist photographic society formed in 1916 in Sydney, Australia. It was most active before World War II, and was influential on Australian photography for fifty years.",
+    "tags": [
+      "wikipedia",
+      "photography",
+      "society",
+      "group"
+    ],
+    "category": "article",
+    "created": "2026-12-29T20:03:19.274+10:00"
   }
 ]
